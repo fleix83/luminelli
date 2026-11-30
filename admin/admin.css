@@ -74,14 +74,12 @@ textarea { resize: vertical; min-height: 44px; line-height: 1.45; }
 input:focus, textarea:focus, button:focus-visible, a:focus-visible {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
 }
-input[type=color] { width: 56px; height: 42px; padding: 3px; border: 1px solid #d2d2d7; border-radius: var(--radius); background: #fff; }
 .hint { display: flex; justify-content: space-between; gap: 16px; margin: 6px 0 0; font-size: 13px; color: var(--muted); }
 .count { flex: none; font-variant-numeric: tabular-nums; }
 .count.over { color: var(--accent); font-weight: 600; }
 
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
 .row.three { grid-template-columns: 1fr 1fr 1fr; }
-.row.tint-row { grid-template-columns: 1fr auto; }
 .row.row-end { grid-template-columns: 1fr auto; align-items: start; }
 .row.row-end .actions { margin-top: 29px; }
 
@@ -100,6 +98,15 @@ input[type=color] { width: 56px; height: 42px; padding: 3px; border: 1px solid #
 }
 .item-tools button:hover { color: var(--ink); border-color: #c7c7cc; }
 .item-tools button[data-remove]:hover { color: var(--accent); border-color: var(--accent); }
+
+/* Benefit points: a preview of the site (red, bullet) while editing */
+.label .sub { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.points-edit ul { list-style: none; margin: 0 0 10px; padding: 0; }
+.points-edit .point { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.points-edit .bullet { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.points-edit input[type=text] { flex: 1; color: var(--accent); font-weight: 500; }
+.points-edit input::placeholder { color: #c7c7cc; font-weight: 400; }
+.points-edit .hint { margin-top: 10px; }
 
 /* Buttons */
 button { font: inherit; cursor: pointer; }
@@ -125,7 +132,6 @@ button { font: inherit; cursor: pointer; }
 .tiles-sort li.dragging { opacity: .45; }
 .tiles-sort li.over { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .grip { color: #b0b0b5; letter-spacing: -3px; user-select: none; }
-.swatch { width: 26px; height: 26px; border-radius: 6px; border: 1px solid rgba(0,0,0,.06); flex: none; }
 .tile-info { flex: 1; display: flex; flex-direction: column; }
 .tile-info small { color: var(--muted); font-size: 13px; }
 .edit { padding: 6px 12px; font-size: 14px; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; }

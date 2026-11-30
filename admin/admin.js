@@ -16,11 +16,6 @@
   });
   document.querySelectorAll('[data-max]').forEach(updateCount);
 
-  /* Swatches show the tile tint */
-  document.querySelectorAll('.swatch').forEach(function (s) {
-    s.style.background = 'linear-gradient(#fff, ' + s.dataset.tint + ')';
-  });
-
   /* Repeaters: renumber names like examples[3][title] after any change */
   function renumber(rep) {
     var name = rep.dataset.name;
@@ -43,6 +38,7 @@
       var clone = rep.querySelector('template').content.firstElementChild.cloneNode(true);
       rep.insertBefore(clone, btn);
       renumber(rep);
+      clone.querySelectorAll('[data-points]').forEach(updatePoints);
       var first = clone.querySelector('input, textarea');
       if (first) first.focus();
     }
@@ -52,6 +48,24 @@
       var r = item.closest('.repeater');
       item.remove();
       renumber(r);
+    }
+
+    /* Benefit points: add (up to the maximum) and remove; at least one field stays */
+    if (btn.hasAttribute('data-add-point')) {
+      var box = btn.closest('[data-points]');
+      var list = box.querySelector('ul');
+      var li = list.lastElementChild.cloneNode(true);
+      li.querySelector('input').value = '';
+      list.appendChild(li);
+      li.querySelector('input').focus();
+      updatePoints(box);
+    }
+
+    if (btn.hasAttribute('data-remove-point')) {
+      var p = btn.closest('li');
+      var pbox = btn.closest('[data-points]');
+      if (p.parentNode.children.length > 1) p.remove(); else p.querySelector('input').value = '';
+      updatePoints(pbox);
     }
 
     if (btn.dataset.move) {
@@ -67,6 +81,12 @@
       orderChanged(el);
     }
   });
+
+  function updatePoints(box) {
+    var n = box.querySelectorAll('ul > li').length;
+    box.querySelector('[data-add-point]').hidden = n >= +box.dataset.maxPoints;
+  }
+  document.querySelectorAll('[data-points]').forEach(updatePoints);
 
   /* Tile order: drag and drop, then save */
   function orderChanged(el) {

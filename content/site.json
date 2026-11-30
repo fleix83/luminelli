@@ -47,64 +47,99 @@
             "slug": "kmu",
             "tile_title": "Für KMU",
             "tile_text": "Ihre Kundschaft bucht online, Ihr Team erfasst vor Ort. Weniger Telefon, Zettel und Excel im Alltag.",
-            "tint": "#f3f8e2",
             "title": "Lösungen für KMU und Gewerbe",
             "seo_description": "Ihre Kundschaft bucht online, Ihr Team erfasst vor Ort. Weniger Telefon, Zettel und Excel im Alltag. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
-            "intro": "Gerade für KMU ist die IT ein echter Kostentreiber. Auch kleinste Anpassungen am System gehen ins Geld. Die Implementierung neuer Features sowieso. Heute kann man sich aber getrost die Frage stellen: brauchen wir für dieses Tool wirklich einen ausgebildeten Spezialisten? Muss es die bewährte aber eigentlich zu teure Branchenlösung sein? Was haben wir noch für Optionen, um unser IT-Budget zu verschlanken und die Mitarbeiterzufriedenheit gleichzeitig zu erhöhen?",
+            "intro": "Gerade für KMU ist die IT ein echter Kostentreiber. Auch kleinste Anpassungen am System gehen ins Geld. Die Implementierung neuer Features sowieso. Heute kann man sich aber getrost die Frage stellen: brauchen wir für dieses Tool wirklich einen ausgebildeten Spezialisten? Muss es die bewährte aber eigentlich zu teure Branchenlösung sein? Was haben wir noch für Optionen, um unser IT-Budget zu verschlanken und die Produktivität gleichzeitig zu erhöhen?\n\nFür folgende Themen haben Sie bestimmt schon eine Lösung. Die Frage ist nur: ist sie massgeschneidert genug und ist sie günstig genug?",
             "examples": [
                 {
                     "title": "Buchungssystem",
                     "text": "Ihre Kundschaft bucht freie Termine selbst, rund um die Uhr. Bestätigung und Erinnerung gehen automatisch per E-Mail raus, eine Absage ist mit einem Klick erledigt.",
-                    "today": "Das Telefon klingelt während der Arbeit, das Terminbuch liegt auf Papier.",
-                    "fits": "Coiffeur, Kosmetik, Velowerkstatt, Beratung"
+                    "points": [
+                        "Termine direkt im eigenen Kalender, per {iCal-Abo}",
+                        "Weniger Ausfälle dank automatischer Erinnerung",
+                        "Datenschutz nach Schweizer DSG"
+                    ]
                 },
                 {
                     "title": "Preisrechner statt Rückruf",
                     "text": "Interessierte stellen ihr Angebot online zusammen und sehen sofort einen Richtpreis. Bei Ihnen landet eine vollständige Anfrage statt eines verpassten Anrufs.",
-                    "today": "Rückrufe und unvollständige Anfragen.",
-                    "fits": "Schreinerei, Malerei, Umzug, Gartenbau, Reinigung"
+                    "points": [
+                        "Richtpreis nach Ihrer eigenen Kalkulation",
+                        "Anfragen mit Massen, Fotos und Wunschtermin",
+                        "Aus der Anfrage wird mit einem Klick die Offerte"
+                    ]
                 },
                 {
                     "title": "Rapport auf Smartphone",
                     "text": "Stunden, Material und Fotos direkt vor Ort erfassen und vom Kunden unterschreiben lassen. Das Büro erhält ein fertiges PDF für die Rechnung.",
-                    "today": "Zettel im Auto, Abtippen im Büro.",
-                    "fits": "Handwerk, Haustechnik, Gartenbau"
+                    "points": [
+                        "Regierapport mit Unterschrift auf dem Display",
+                        "Fotos als Nachweis für Mängel und Mehraufwand",
+                        "Bereit für die {QR-Rechnung}"
+                    ]
                 },
                 {
                     "title": "Einsatzplan (ohne Excel)",
                     "text": "Wer arbeitet wann? Schichten planen, untereinander tauschen und bestätigen, auf jedem Gerät. Keine Versionen mehr, die herumgeschickt werden.",
-                    "today": "Excel-Versionen im Gruppenchat.",
-                    "fits": "Gastronomie, Detailhandel, Reinigung"
+                    "points": [
+                        "Ruhezeiten nach Arbeitsgesetz im Blick",
+                        "Arbeitszeiterfassung, in der Gastronomie nach {L-GAV}",
+                        "Tausch nur mit Freigabe der Leitung"
+                    ]
                 },
                 {
                     "title": "Vorbestellung mit Abholtermin",
                     "text": "Ihre Kundschaft bestellt online und wählt einen Abholtermin. Sie erhalten eine Tagesliste für die Produktion.",
-                    "today": "Telefon und Zettel an der Kasse.",
-                    "fits": "Bäckerei, Metzgerei, Hofladen"
+                    "points": [
+                        "Produktionsliste pro Tag und Filiale",
+                        "Allergene je Produkt ausgewiesen",
+                        "Abholfenster nach Ihrer Kapazität"
+                    ]
                 },
                 {
                     "title": "Gutscheine online anbieten",
-                    "text": "Gutscheine online verkaufen, mit QR-Code einlösen und den Restwert jederzeit im Blick behalten.",
-                    "today": "Papiergutscheine ohne Übersicht.",
-                    "fits": "Restaurant, Coiffeur, Wellness, Laden"
+                    "text": "Sie haben einen besonderen Event, einen speziellen Anlass oder ein Produkt, für das sie online Gutscheine anbieten wollen? In ihrem bestehenden System ist dies zu umständlich und sie brauchen zeitnah eine unkomplizierte Lösung? Ein kleines massgeschneidertes Tool mit Ihrem Branding löst ihr Problem, nicht nur für dieses Mal sondern auch in Zukunft.",
+                    "points": [
+                        "Bezahlen mit TWINT und Karte",
+                        "Fälschungssicher dank {QR-Code}",
+                        "Offene Gutscheine als Übersicht für die Buchhaltung"
+                    ]
                 },
                 {
                     "title": "Inventar und Geräteausleihe",
                     "text": "QR-Etiketten auf Werkzeug und Geräten, Ausleihe und Rückgabe per Handy, Wartungstermine inklusive.",
-                    "today": "«Wer hat den Bohrhammer?»",
-                    "fits": "Bau, Werkstatt, Eventtechnik"
+                    "points": [
+                        "Prüffristen und Wartungsnachweise pro Gerät",
+                        "Standort jedes Geräts mit einem Scan",
+                        "Eigene und gemietete Geräte in einer Liste"
+                    ]
                 },
                 {
                     "title": "Wartungserinnerung",
                     "text": "Eine Kundenliste mit Fälligkeiten. Kundschaft und Team werden rechtzeitig erinnert.",
-                    "today": "Vergessene Serviceintervalle.",
-                    "fits": "Heizung, Lüftung, Brandschutz"
+                    "points": [
+                        "Kontrollen nach {VKF-Brandschutzvorschriften} termingerecht",
+                        "Servicehistorie pro Anlage",
+                        "Wiederkehrende Aufträge ohne Akquise"
+                    ]
                 },
                 {
                     "title": "Alle Anfragen an einem Ort",
                     "text": "Anfragen aus E-Mail, Telefon und Social Media landen in einer Liste mit Status und Wiedervorlage.",
-                    "today": "Anfragen verstreut über mehrere Kanäle.",
-                    "fits": "Kleinbetriebe"
+                    "points": [
+                        "Keine Anfrage geht verloren",
+                        "Status und Zuständigkeit für alle sichtbar",
+                        "Antwortvorlagen für häufige Fragen"
+                    ]
+                },
+                {
+                    "title": "Ihr eigenes CMS, massgeschneidert",
+                    "text": "CMS bestehen heute oft aus riesigen, komplexen Systemen wie Wordpress, Sitecore, Typo 3 oder Abo-Plattformen wie Squarespace und Wix.  Diese Systeme haben alle eines gemeinsam: nur ein Bruchteil ihrer Funktionalität wird im Einzelfall benötigt, der Einarbeitungsaufwand ist hoch ebenso wie die benötigten Klicks für das Updaten der Online Präsenz. Ein massgeschneidertes CMS deckt genau das ab, was sie benötigen und kann zusätzlich erweitert oder im Detail an ihre Arbeitsabläufe angepasst werden. Das Resultat ist eine bessere Arbeitserfahrung und höhere Produktivität.",
+                    "points": [
+                        "Personalisierte Erfahrung",
+                        "Keine monatlichen Lizenzgebühren",
+                        "CMS beliebig an Prozesse anpassbar"
+                    ]
                 }
             ],
             "modified": "2026-11-18"
@@ -113,7 +148,6 @@
             "slug": "gemeinden",
             "tile_title": "Für Gemeinden",
             "tile_text": "Kleine Online-Dienste, die Ihre Verwaltung entlasten und der Bevölkerung den Weg an den Schalter ersparen.",
-            "tint": "#eaebfb",
             "title": "Lösungen für Gemeinden",
             "seo_description": "Kleine Online-Dienste, die Ihre Verwaltung entlasten und der Bevölkerung den Weg an den Schalter ersparen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Gemeinden bieten deutlich weniger Online-Dienste an als Kantone, oft fehlt schlicht das Personal. Kleine Webtools passen dort, wo heute PDF-Formulare, Telefon und Excel einen Teilprozess tragen.",
@@ -121,59 +155,90 @@
                 {
                     "title": "Räume reservieren",
                     "text": "Belegungsplan online, provisorische Reservation mit wenigen Klicks, Bestätigung und Rechnung automatisch. Für Mehrzweckhalle, Singsaal oder Gemeindesaal.",
-                    "today": "PDF-Gesuch und Absprache mit dem Hauswart.",
-                    "fits": "Liegenschaften, Schule"
+                    "points": [
+                        "Belegung nach Ihrem Benützungsreglement",
+                        "Gebühren automatisch berechnet, mit {QR-Rechnung}",
+                        "Hauswart und Schlüsselübergabe eingebunden"
+                    ]
                 },
                 {
                     "title": "Mängel melden mit Foto",
                     "text": "Schlagloch, defekte Lampe, wilde Deponie: Meldung mit Foto und Standort, Weiterleitung an den Werkhof, der Stand ist für die Meldenden sichtbar.",
-                    "today": "Anrufe und E-Mails ohne genauen Ort.",
-                    "fits": "Werkhof, Bauverwaltung"
+                    "points": [
+                        "Standort präzise auf der Karte von swisstopo",
+                        "Bearbeitungsstand nachvollziehbar",
+                        "Barrierefrei nach {eCH-0059}"
+                    ]
                 },
                 {
                     "title": "Termine am Schalter",
                     "text": "Termin mit Anliegen online buchen, dazu eine Checkliste der mitzubringenden Unterlagen.",
-                    "today": "Wartezeiten am Schalter.",
-                    "fits": "Einwohnerdienste"
+                    "points": [
+                        "Checkliste der Unterlagen je Anliegen",
+                        "Planbare Schalterzeiten, kürzere Wartezeiten",
+                        "Erinnerung per {E-Mail} oder SMS"
+                    ]
                 },
                 {
                     "title": "Sperrgut und Abfallkalender",
                     "text": "Abholung online anmelden, Sammeltermine als Erinnerung aufs Handy.",
-                    "today": "Gedruckter Kalender, telefonische Anmeldung.",
-                    "fits": "Werkhof, Entsorgung"
+                    "points": [
+                        "Sammeltermine als {Kalender-Abo}",
+                        "Gebühr direkt online bezahlt",
+                        "Tourenliste für den Werkhof"
+                    ]
                 },
                 {
                     "title": "Gesuche für Anlässe",
                     "text": "Ein geführtes Formular statt eines mehrseitigen PDF. Das Gesuch geht automatisch an Polizei, Feuerwehr und Bauamt.",
-                    "today": "PDF, das per E-Mail weitergeleitet wird.",
-                    "fits": "Gemeindekanzlei"
+                    "points": [
+                        "Ein Gesuch, alle Bewilligungsstellen gleichzeitig",
+                        "Vollständige Unterlagen, weniger Rückfragen",
+                        "Entscheid und Auflagen dokumentiert"
+                    ]
                 },
                 {
                     "title": "Tarifrechner Tagesstrukturen",
                     "text": "Eltern berechnen ihren Beitrag selbst und melden ihr Kind gleich an.",
-                    "today": "Tariftabelle im PDF.",
-                    "fits": "Schulverwaltung"
+                    "points": [
+                        "Beitrag nach Ihrem Tarifreglement, einkommensabhängig",
+                        "Gleiche Berechnung für alle, nachvollziehbar",
+                        "Anmeldung direkt im Anschluss"
+                    ]
                 },
                 {
                     "title": "Wartelisten",
                     "text": "Position einsehen, Bestätigung erhalten, jährliche Rückfrage automatisch.",
-                    "today": "Excel in der Verwaltung.",
-                    "fits": "Familiengärten, Bootsplätze, Parkkarten"
+                    "points": [
+                        "Transparente Reihenfolge, gleiche Regeln für alle",
+                        "Jede Änderung protokolliert"
+                    ]
                 },
                 {
                     "title": "Einsatzplan fürs Wahlbüro",
                     "text": "Einsätze verteilen, bestätigen lassen und rechtzeitig erinnern.",
-                    "today": "Telefonrunde vor jedem Abstimmungssonntag.",
-                    "fits": "Gemeindekanzlei"
+                    "points": [
+                        "Aufgebot mit Bestätigung und Erinnerung",
+                        "Ersatz bei Absagen rasch gefunden",
+                        "Einsätze fair verteilt über das Jahr"
+                    ]
+                },
+                {
+                    "title": "CMS, massgeschneidert",
+                    "text": "Die Verwaltung pflegt News, Öffnungszeiten, Anlässe und Formulare selbst, mit Rollen pro Abteilung und Freigabe vor der Veröffentlichung.",
+                    "points": [
+                        "Barrierefrei nach {eCH-0059}",
+                        "Freigaben nach dem {Vier-Augen-Prinzip}",
+                        "Publikationen mit Datum und Archiv"
+                    ]
                 }
             ],
-            "modified": "2026-11-16"
+            "modified": "2026-11-18"
         },
         {
             "slug": "vereine",
             "tile_title": "Für Vereine",
             "tile_text": "Helferpläne, Anmeldungen und Reservationen, die sich fast von selbst organisieren. Das entlastet Vorstand und Freiwillige.",
-            "tint": "#dcf9ec",
             "title": "Lösungen für Vereine und Verbände",
             "seo_description": "Helferpläne, Anmeldungen und Reservationen, die sich fast von selbst organisieren. Das entlastet Vorstand und Freiwillige. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "In der Schweiz gibt es rund 100'000 Vereine, getragen von Freiwilligen. Ein Ehrenamt kostet schnell elf Stunden im Monat, und viel davon ist Administration. Jede Stunde, die ein Werkzeug spart, entlastet Ihre Leute.",
@@ -181,59 +246,91 @@
                 {
                     "title": "Helferplan fürs Fest",
                     "text": "Helferinnen und Helfer tragen sich selbst in Schichten ein und werden rechtzeitig erinnert. Sie sehen auf einen Blick, wo noch Leute fehlen.",
-                    "today": "Liste an der GV, Aufrufe im Gruppenchat.",
-                    "fits": "Dorffest, Grümpelturnier, Konzert"
+                    "points": [
+                        "Schichten nach Ressort: Bar, Kasse, Auf- und Abbau",
+                        "Erinnerung per {E-Mail} am Vortag",
+                        "Helferliste mit Kontakten für das OK"
+                    ]
                 },
                 {
                     "title": "Anmeldung für Anlässe",
                     "text": "Anmeldung mit Menüwahl, Teilnehmerliste und Namensschilder in einem Ablauf.",
-                    "today": "Talon und E-Mails.",
-                    "fits": "GV, Vereinsreise, Jubiläum"
+                    "points": [
+                        "Menüwahl mit vegetarisch und Allergien",
+                        "Teilnehmerliste und Namensschilder als PDF",
+                        "Unkostenbeitrag per {QR-Rechnung} oder TWINT"
+                    ]
                 },
                 {
                     "title": "Platz- und Hallenreservation",
                     "text": "Online-Belegung mit Ihren Regeln, etwa höchstens zwei Buchungen pro Woche, Gäste inklusive.",
-                    "today": "Tabelle an der Clubhaustür.",
-                    "fits": "Tennis, Badminton, Curling"
+                    "points": [
+                        "Ihre Platzordnung als feste Regeln",
+                        "Gästespiele mit Gebühr",
+                        "Belegung live im Clubhaus und auf dem Handy"
+                    ]
                 },
                 {
                     "title": "Fahr- und Ämtliplan",
                     "text": "Fahrdienste zu Auswärtsspielen, Kuchenbuffet und Trikotwäsche fair verteilen.",
-                    "today": "Elternchat.",
-                    "fits": "Juniorenabteilungen"
+                    "points": [
+                        "Abgestimmt auf den Spielplan der Saison",
+                        "Faire Verteilung über die ganze Saison",
+                        "Erinnerung an die Eingeteilten"
+                    ]
                 },
                 {
                     "title": "Turnierplan mit Live-Resultaten",
                     "text": "Spielplan erzeugen, Resultate per Handy erfassen, Rangliste live auf dem Bildschirm.",
-                    "today": "Flipchart.",
-                    "fits": "Grümpelturnier, Jassturnier"
+                    "points": [
+                        "Gruppenphase, {K.-o.-Runde} und Rangliste",
+                        "Resultate direkt vom Platz",
+                        "Live auf dem Bildschirm im Festzelt"
+                    ]
                 },
                 {
                     "title": "Probenplan und Absenzen",
                     "text": "Probendaten, An- und Abmelden, Übersicht pro Stimme oder Register.",
-                    "today": "Rundmail.",
-                    "fits": "Chor, Musikverein, Theatergruppe"
+                    "points": [
+                        "Präsenz pro Stimme und Register",
+                        "Abmeldungen früh sichtbar für die musikalische Leitung",
+                        "Noten und Übungsaufnahmen an einem Ort"
+                    ]
                 },
                 {
                     "title": "Spesen und Belege",
                     "text": "Beleg fotografieren, Freigabe durch den Kassier, Export für die Buchhaltung.",
-                    "today": "Quittungen im Couvert.",
-                    "fits": "Kassierinnen und Kassiere"
+                    "points": [
+                        "{Vier-Augen-Prinzip} bei jeder Freigabe",
+                        "Belege digital, bereit für die Revision",
+                        "Export für Banana oder bexio"
+                    ]
                 },
                 {
                     "title": "Mitglieder pflegen ihre Daten selbst",
                     "text": "Mitglieder ändern Adresse und Kontaktdaten selbst, der Vorstand sieht immer den aktuellen Stand.",
-                    "today": "Adressänderungen per E-Mail an die Aktuarin.",
-                    "fits": "Alle Vereine"
+                    "points": [
+                        "Mitgliederdaten nach Schweizer DSG",
+                        "Immer aktuelle Liste für Versand und Beiträge",
+                        "Mitgliederbeiträge mit {QR-Rechnung}"
+                    ]
+                },
+                {
+                    "title": "CMS, massgeschneidert",
+                    "text": "Der Vorstand pflegt Anlässe, Resultate, Berichte und Sponsoren selbst, ohne Technikkenntnisse. Die Übergabe an den nächsten Vorstand ist einfach.",
+                    "points": [
+                        "Bedienbar ohne Schulung",
+                        "Sponsoren mit Logo und Link",
+                        "Keine Lizenzkosten im Vereinsbudget"
+                    ]
                 }
             ],
-            "modified": "2026-11-16"
+            "modified": "2026-11-18"
         },
         {
             "slug": "institutionen",
             "tile_title": "Für Institutionen",
             "tile_text": "Einsatzpläne, Kursanmeldungen und Statistik für Schulen, Beratungsstellen, Kirchgemeinden, Museen und Stiftungen.",
-            "tint": "#fbe7e7",
             "title": "Lösungen für Institutionen",
             "seo_description": "Einsatzpläne, Kursanmeldungen und Statistik für Schulen, Beratungsstellen, Kirchgemeinden, Museen und Stiftungen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Soziale Einrichtungen, Schulen, Kirchgemeinden, Museen, Bibliotheken und Stiftungen arbeiten an ihrer Digitalisierung. Im Alltag laufen Anmeldungen trotzdem oft über PDF per E-Mail. Kleine Werkzeuge schliessen diese Lücken.",
@@ -241,59 +338,91 @@
                 {
                     "title": "Einsatzplan für Team und Freiwillige",
                     "text": "Dienste planen, tauschen und bestätigen, mit einer Übersicht pro Woche. Bei einer Basler Beratungsstelle bereits im Einsatz.",
-                    "today": "Excel und Telefonrunden.",
-                    "fits": "Beratungsstellen, Freiwilligenorganisationen"
+                    "points": [
+                        "Dienste, Pikett und Ferien in einer Übersicht",
+                        "Einsatzstunden für das «Dossier freiwillig engagiert»",
+                        "Tausch mit Freigabe der Leitung"
+                    ]
                 },
                 {
                     "title": "Ihre Zahlen auf einen Blick",
                     "text": "Kontakte anonym nach Thema erfassen und als Statistik auswerten, bereit für Jahresbericht und Geldgeber.",
-                    "today": "Strichlisten.",
-                    "fits": "Beratungsstellen, Geschäftsstellen"
+                    "points": [
+                        "Anonym erfasst, ohne Personendaten",
+                        "Kennzahlen nach den Vorgaben Ihres Leistungsvertrags",
+                        "Export für Jahresbericht und Geldgeber"
+                    ]
                 },
                 {
                     "title": "Kursanmeldung mit Warteliste",
                     "text": "Anmeldung, Warteliste rückt automatisch nach, Präsenz und Teilnahmebestätigung.",
-                    "today": "Telefon und Excel.",
-                    "fits": "Sprachkurse, Erwachsenenbildung, Musikschule"
+                    "points": [
+                        "Warteliste rückt automatisch nach",
+                        "Präsenz und Bestätigungen als Nachweis, etwa für eduQua",
+                        "Kursgebühr per {QR-Rechnung}"
+                    ]
                 },
                 {
                     "title": "Mittagstisch an- und abmelden",
                     "text": "Module wählen, kurzfristig abmelden, die Küche erhält eine Tagesliste.",
-                    "today": "PDF per E-Mail, Anrufe am Morgen.",
-                    "fits": "Schulen, Tagesstrukturen"
+                    "points": [
+                        "Allergien und Unverträglichkeiten auf der Küchenliste",
+                        "Abmeldung bis zur festgelegten Frist",
+                        "Abrechnung pro Familie am Monatsende"
+                    ]
                 },
                 {
                     "title": "Elterngespräche buchen",
                     "text": "Lehrpersonen geben Zeitfenster frei, Eltern buchen selbst und werden erinnert.",
-                    "today": "Zettel im Elternbrief.",
-                    "fits": "Schulen, Kitas"
+                    "points": [
+                        "Zeitfenster pro Lehrperson",
+                        "Geschwistertermine direkt hintereinander",
+                        "Erinnerung am Vortag"
+                    ]
                 },
                 {
                     "title": "Anfragen an die Kirchgemeinde",
                     "text": "Anfrage für Taufe oder Hochzeit mit Wunschdatum, dazu die Belegung des Kirchgemeindehauses.",
-                    "today": "Telefon ans Sekretariat.",
-                    "fits": "Kirchgemeinden"
+                    "points": [
+                        "Kasualien mit Wunschdatum: Taufe, Trauung, Abdankung",
+                        "Pfarramt und Sigrist automatisch informiert",
+                        "Belegung des Kirchgemeindehauses im Blick"
+                    ]
                 },
                 {
                     "title": "Führungen und Gruppen",
                     "text": "Datum, Gruppengrösse und Sprache wählen, Bestätigung und Rechnung folgen automatisch.",
-                    "today": "Hin und her per E-Mail.",
-                    "fits": "Museen, Betriebe mit Führungen"
+                    "points": [
+                        "Sprache, Alter und Schwerpunkt wählbar",
+                        "Einsätze der Guides geplant",
+                        "Rechnung für Schulen und Firmen"
+                    ]
                 },
                 {
                     "title": "Angebotsverzeichnis",
                     "text": "Fachstellen und Angebote durchsuchbar an einem Ort, mit Filter nach Region, Thema und Sprache.",
-                    "today": "Ordner, Lesezeichen, Wissen einzelner.",
-                    "fits": "Beratung, Triage, Sozialdienste"
+                    "points": [
+                        "Schnellere Triage im Beratungsgespräch",
+                        "Kontaktangaben und Zugangsbedingungen auf einen Blick",
+                        "Vom ganzen Team gepflegt, immer aktuell"
+                    ]
+                },
+                {
+                    "title": "CMS, massgeschneidert",
+                    "text": "Ihr Team pflegt Angebote, Kursdaten, Stellen und Jahresbericht selbst, mit klaren Zuständigkeiten pro Bereich.",
+                    "points": [
+                        "Barrierefrei nach WCAG~2.1~AA",
+                        "Mehrsprachig, etwa Deutsch, Französisch und Englisch",
+                        "Rollen und Freigaben pro Bereich"
+                    ]
                 }
             ],
-            "modified": "2026-11-16"
+            "modified": "2026-11-18"
         },
         {
             "slug": "selbstaendige",
             "tile_title": "Für Selbständige",
             "tile_text": "Schlanke Werkzeuge für Kulturschaffende und Freelancer, die zu Ihrer Arbeit und zu Ihrem Budget passen.",
-            "tint": "#faf0d0",
             "title": "Lösungen für Selbständige und Kulturschaffende",
             "seo_description": "Schlanke Werkzeuge für Kulturschaffende und Freelancer, die zu Ihrer Arbeit und zu Ihrem Budget passen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Kulturschaffende und Freelancer brauchen günstige, schlanke Werkzeuge. Gleichzeitig steigen die Anforderungen an Gesuche, Budgets und Honorare. Ein eigenes kleines Tool hält Ordnung, wo eine grosse Software zu viel wäre.",
@@ -301,59 +430,91 @@
                 {
                     "title": "Werkverzeichnis und Portfolio",
                     "text": "Werke mit Bild, Mass, Preis und Status erfassen, Ausstellungen dokumentieren und ausgewählte Arbeiten online zeigen, mit Anfrage direkt zum Werk.",
-                    "today": "Excel und verstreute Fotos.",
-                    "fits": "Bildende Kunst, Fotografie"
+                    "points": [
+                        "Werknummer, Technik, Masse und Provenienz",
+                        "Ausstellungs- und Leihhistorie pro Werk",
+                        "Grundlage für Versicherung und Nachlass"
+                    ]
                 },
                 {
                     "title": "Fördergesuche im Griff",
                     "text": "Stiftungen, Fristen, Unterlagen und Zusagen an einem Ort, bereit für das nächste Gesuch.",
-                    "today": "Fristen im Kalender, Unterlagen verstreut.",
-                    "fits": "Freie Szene, Ensembles"
+                    "points": [
+                        "Fristen von Pro Helvetia, Kantonen und Stiftungen",
+                        "Unterlagen einmal erfasst, mehrfach verwendet",
+                        "Berichte und Abrechnungen termingerecht"
+                    ]
                 },
                 {
                     "title": "Budget- und Honorarrechner",
                     "text": "Projektbudget mit Honoraren nach den Empfehlungen der Berufsverbände, als Export fürs Gesuch.",
-                    "today": "Excel-Vorlage.",
-                    "fits": "Theater, Tanz, Musik, Literatur"
+                    "points": [
+                        "Richtgagen etwa von t. Theaterschaffen Schweiz oder SONART",
+                        "Sozialversicherungsbeiträge eingerechnet",
+                        "Export direkt fürs Gesuch"
+                    ]
                 },
                 {
                     "title": "Unterricht buchen",
                     "text": "Lektionen online buchen, Zehnerabos verwalten, Absageregeln inklusive.",
-                    "today": "Notizbuch.",
-                    "fits": "Musik, Yoga, Malen"
+                    "points": [
+                        "Zehnerabos und Absageregeln",
+                        "Bezahlen mit TWINT",
+                        "Erinnerung vor jeder Lektion"
+                    ]
                 },
                 {
                     "title": "Offerten auf Knopfdruck",
                     "text": "Leistungen auswählen, Offerte als PDF im eigenen Design.",
-                    "today": "Word-Vorlage.",
-                    "fits": "Grafik, Übersetzung, Fotografie"
+                    "points": [
+                        "MWST korrekt ausgewiesen",
+                        "Aus der Offerte wird die {QR-Rechnung}",
+                        "Ihr Logo, Ihre Schrift"
+                    ]
                 },
                 {
                     "title": "Booking-Anfrage",
                     "text": "Formular mit Datum, Ort, Technik und Budget. Techrider und Pressetext liegen zum Herunterladen bereit.",
-                    "today": "Unvollständige E-Mails.",
-                    "fits": "Musik, Performance"
+                    "points": [
+                        "Techrider und Stageplot zum Herunterladen",
+                        "Datum, Ort, Technik und Gage in einer Anfrage",
+                        "Pressefotos in Druckqualität"
+                    ]
                 },
                 {
                     "title": "Plätze für kleine Anlässe",
                     "text": "Plätze reservieren, Warteliste, Liste für die Abendkasse.",
-                    "today": "E-Mails an die Künstlerin.",
-                    "fits": "Lesungen, Hauskonzerte, Ateliertage"
+                    "points": [
+                        "Liste für die Abendkasse",
+                        "Warteliste rückt automatisch nach",
+                        "Eintritt oder Kollekte per TWINT"
+                    ]
                 },
                 {
                     "title": "Projektzeit erfassen",
                     "text": "Zeit pro Projekt erfassen, als Übersicht und Grundlage für die Rechnung.",
-                    "today": "Schätzung im Nachhinein.",
-                    "fits": "Freelancer"
+                    "points": [
+                        "Stundensatz pro Kunde und Projekt",
+                        "Grundlage für Rechnung und Nachkalkulation",
+                        "Auch die Zeit für Gesuche wird sichtbar"
+                    ]
+                },
+                {
+                    "title": "CMS, massgeschneidert",
+                    "text": "Portfolio, Termine, Presse und Kontakt selbst aktuell halten, in Ihrem eigenen Design statt in einer Baukastenvorlage.",
+                    "points": [
+                        "Bildgrössen für Web und Druck automatisch erstellt",
+                        "Werkverzeichnis und Website aus einer Quelle",
+                        "Keine Abokosten"
+                    ]
                 }
             ],
-            "modified": "2026-11-16"
+            "modified": "2026-11-18"
         },
         {
             "slug": "privatpersonen",
             "tile_title": "Für Privatpersonen",
             "tile_text": "Fest-Website, Waschplan oder Ferienhaus der Familie: Ordnung und Gemeinschaft rund um Familie, Haus und Hobby.",
-            "tint": "#efe8fb",
             "title": "Lösungen für Privatpersonen",
             "seo_description": "Fest-Website, Waschplan oder Ferienhaus der Familie: Ordnung und Gemeinschaft rund um Familie, Haus und Hobby. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Bei Privatpersonen geht es seltener um Effizienz als um Ordnung und Gemeinschaft. Viele Abläufe rund um Familie, Haus und Hobby laufen noch auf Papier oder im Gruppenchat.",
@@ -361,61 +522,91 @@
                 {
                     "title": "Ihr Fest, Ihre Website",
                     "text": "Einladung, Anmeldung mit Menüwahl, Mitfahrbörse und Fotoalbum für Hochzeit, Jubiläum oder Klassentreffen.",
-                    "today": "E-Mails und Excel-Listen.",
-                    "fits": "Hochzeit, Jubiläum, Klassentreffen"
+                    "points": [
+                        "Anmeldung mit Menüwahl und Allergien",
+                        "Mitfahrbörse und Übernachtungstipps",
+                        "Fotoalbum nur für Gäste"
+                    ]
                 },
                 {
                     "title": "Digitaler Waschplan",
                     "text": "Zeitfenster reservieren, tauschen und erinnert werden.",
-                    "today": "Papierplan in der Waschküche.",
-                    "fits": "Kleine Mehrfamilienhäuser, Genossenschaften"
+                    "points": [
+                        "Ihre Waschküchenordnung als feste Regeln",
+                        "Tausch unter Nachbarn mit einem Klick",
+                        "Erinnerung vor dem eigenen Waschtag"
+                    ]
                 },
                 {
                     "title": "Ferienhaus der Familie",
                     "text": "Belegungskalender, Regeln, Kostenaufteilung und Putzliste an einem Ort.",
-                    "today": "Telefonate und Diskussionen um die Festtage.",
-                    "fits": "Familien, Erbengemeinschaften"
+                    "points": [
+                        "Belegung fair nach Ihren Regeln",
+                        "Kostenaufteilung nach Nächten",
+                        "Putzliste und Übergabe an die Nächsten"
+                    ]
                 },
                 {
                     "title": "Stockwerkeigentum",
                     "text": "Dokumente, Traktanden, Pendenzen und Meldungen für alle Eigentümerinnen und Eigentümer.",
-                    "today": "Ordner bei einer Person.",
-                    "fits": "Kleine Gemeinschaften ohne Verwaltung"
+                    "points": [
+                        "Traktanden und Protokoll der Versammlung",
+                        "Erneuerungsfonds im Blick",
+                        "Reglement und Pläne für alle zugänglich"
+                    ]
                 },
                 {
                     "title": "Wer möchte was?",
                     "text": "Gegenstände mit Foto erfassen, Wünsche anmelden, fair zuteilen.",
-                    "today": "Listen per E-Mail.",
-                    "fits": "Haushaltsauflösung, Erbengemeinschaften"
+                    "points": [
+                        "Faire Zuteilung nach festen Regeln",
+                        "Nachvollziehbar für alle Erben",
+                        "Der Rest geht geordnet ins Brocki"
+                    ]
                 },
                 {
                     "title": "Familienchronik",
                     "text": "Rezepte, Geschichten und Bilder sammeln, auch als Druckversion.",
-                    "today": "Zettel und Fotoschachteln.",
-                    "fits": "Familien"
+                    "points": [
+                        "Druckversion als Buch",
+                        "Nur für die Familie zugänglich"
+                    ]
                 },
                 {
                     "title": "Sammlung katalogisieren",
                     "text": "Objekte mit Foto, Wert und Herkunft erfassen und durchsuchen.",
-                    "today": "Notizbuch.",
-                    "fits": "Wein, Schallplatten, Briefmarken, Bücher"
+                    "points": [
+                        "Herkunft, Kaufpreis und Versicherungswert",
+                        "Lagerort und, beim Wein, die Trinkreife",
+                        "Nachweis für die Hausratversicherung"
+                    ]
                 },
                 {
                     "title": "Ausleihbörse im Quartier",
                     "text": "Werkzeug und Geräte teilen und reservieren.",
-                    "today": "Anschlagbrett.",
-                    "fits": "Quartiere, Siedlungen"
+                    "points": [
+                        "Reservation mit Abholzeit",
+                        "Zustand bei der Rückgabe dokumentiert",
+                        "Kaution auf Wunsch"
+                    ]
+                },
+                {
+                    "title": "CMS, massgeschneidert",
+                    "text": "Für Ihre Familien-, Hochzeits- oder Hobbywebsite: Texte und Bilder selbst ändern, so einfach wie eine E-Mail schreiben.",
+                    "points": [
+                        "Passwortschutz für private Bereiche",
+                        "Bilder direkt vom Handy hochladen",
+                        "Keine Werbung, kein Abo"
+                    ]
                 }
             ],
-            "modified": "2026-11-16"
+            "modified": "2026-11-18"
         }
     ],
     "solution_page": {
         "cta_text": "Ihr Ablauf ist nicht dabei? Das ist der Normalfall, jede Lösung wird für Sie gebaut.",
         "cta_link": "Fragen Sie mich unverbindlich an.",
-        "more_heading": "Weitere Lösungen",
-        "today_label": "Heute oft:",
-        "fits_label": "Passt für:"
+        "more_heading": "Weitere Lösungen"
     },
     "imprint": {
         "seo": {
@@ -462,6 +653,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 9
+        "asset_version": 17
     }
 }

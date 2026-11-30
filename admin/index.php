@@ -41,7 +41,8 @@ function git(string $args): array
     return [$code, trim($out)];
 }
 
-const PUBLISH_PATHS = 'content/site.json index.html impressum.html 404.html sitemap.xml llms.txt loesungen assets/css/tints.css';
+const POINTS_MAX = 4; // benefit points per example
+const PUBLISH_PATHS = 'content/site.json index.html impressum.html 404.html sitemap.xml llms.txt loesungen';
 
 /* ---------- Save ---------- */
 
@@ -90,7 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
 
         case 'solution_page':
-            foreach (['cta_text', 'cta_link', 'more_heading', 'today_label', 'fits_label'] as $k) {
+            foreach (['cta_text', 'cta_link', 'more_heading'] as $k) {
                 $c['solution_page'][$k] = str($p, $k);
             }
             foreach ($c['solutions'] as &$s) $s['modified'] = $today;
@@ -106,10 +107,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $new = slugify($title);
             while (find_solution($c, $new) !== null) $new .= '-2';
             $c['solutions'][] = [
-                'slug' => $new, 'tile_title' => $title, 'tile_text' => '', 'tint' => '#eceefc',
+                'slug' => $new, 'tile_title' => $title, 'tile_text' => '',
                 'title' => 'Lösungen ' . mb_strtolower(mb_substr($title, 0, 1)) . mb_substr($title, 1),
                 'seo_description' => '', 'intro' => '',
-                'examples' => [['title' => '', 'text' => '', 'today' => '', 'fits' => '']],
+                'examples' => [['title' => '', 'text' => '', 'points' => []]],
                 'modified' => $today,
             ];
             $c['home']['modified'] = $today;
@@ -123,11 +124,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach (['tile_title', 'tile_text', 'title', 'seo_description', 'intro'] as $k) {
                 $s[$k] = str($p, $k);
             }
-            $s['tint'] = preg_match('/^#[0-9a-fA-F]{6}$/', $p['tint'] ?? '') ? strtolower($p['tint']) : $s['tint'];
             $s['examples'] = [];
             foreach ($p['examples'] ?? [] as $ex) {
-                $row = ['title' => str($ex, 'title'), 'text' => str($ex, 'text'), 'today' => str($ex, 'today'), 'fits' => str($ex, 'fits')];
-                if (implode('', $row) !== '') $s['examples'][] = $row;
+                $row = ['title' => str($ex, 'title'), 'text' => str($ex, 'text'), 'points' => points_in($ex)];
+                if ($row['title'] . $row['text'] !== '' || $row['points']) $s['examples'][] = $row;
             }
             $newSlug = slugify(str($p, 'slug') ?: $s['tile_title']);
             if ($newSlug !== $s['slug'] && find_solution($c, $newSlug) === null) {
@@ -228,6 +228,32 @@ function field(string $label, string $name, string $value, array $o = []): strin
     return $html . '</div>';
 }
 
+/** Benefit points of an example: 2 to 4 short lines, shown in red with a bullet on the site. */
+
+function points_in(array $ex): array
+{
+    $pts = array_map(fn($x) => trim(str_replace(["\r", "\n"], ' ', (string) $x)), (array) ($ex['points'] ?? []));
+    return array_slice(array_values(array_filter($pts, 'strlen')), 0, POINTS_MAX);
+}
+
+function points_editor(string $name, array $points): string
+{
+    $points = array_pad($points, 2, '');
+    $tools = '<span class="item-tools"><button type="button" data-move="-1" aria-label="Punkt nach oben">↑</button>'
+        . '<button type="button" data-move="1" aria-label="Punkt nach unten">↓</button>'
+        . '<button type="button" data-remove-point aria-label="Punkt entfernen">✕</button></span>';
+    $html = '<div class="field points-edit" data-points data-max-points="' . POINTS_MAX . '">'
+        . '<p class="label">Nutzen <span class="sub">2 bis ' . POINTS_MAX . ' Punkte</span></p><ul>';
+    foreach ($points as $pt) {
+        $html .= '<li class="point"><span class="bullet" aria-hidden="true"></span>'
+            . '<input type="text" name="' . e($name) . '[]" value="' . e($pt) . '" maxlength="80" aria-label="Nutzen-Punkt"'
+            . ' placeholder="z. B. Bereit für die {QR-Rechnung}">' . $tools . '</li>';
+    }
+    $html .= '</ul><button type="button" class="add" data-add-point>+ Punkt hinzufügen</button>'
+        . '<p class="hint"><span>Kurz und konkret: ein Standard oder ein Fachbegriff der Branche. {Wort-Paar} = nicht trennen.</span></p></div>';
+    return $html;
+}
+
 function form_open(string $action, string $token): string
 {
     return '<form method="post" class="panel"><input type="hidden" name="token" value="' . e($token) . '"><input type="hidden" name="action" value="' . e($action) . '">';
@@ -238,7 +264,7 @@ function save_button(string $label = 'Speichern'): string
     return '<div class="actions"><button type="submit" class="primary">' . e($label) . '</button></div></form>';
 }
 
-const MARKUP_HINT = '**Wort** = Betonung in Rot, {Wort-Paar} = nicht trennen, ~ = festes Leerzeichen.';
+const MARKUP_HINT = '**Wort** = Betonung in Rot, {Wort-Paar} = nicht trennen, ~ = festes Leerzeichen, Enter = neue Zeile.';
 
 $nav = [
     'start' => 'Startseite',
@@ -329,7 +355,6 @@ if ($section === 'impressum') $preview = '../impressum.html';
             <li draggable="true">
               <input type="hidden" name="order[]" value="<?= e($s['slug']) ?>">
               <span class="grip" aria-hidden="true">⋮⋮</span>
-              <span class="swatch" data-tint="<?= e($s['tint']) ?>"></span>
               <span class="tile-info"><strong><?= e(plain($s['tile_title'])) ?></strong><small><?= count($s['examples']) ?> Beispiele</small></span>
               <span class="item-tools"><button type="button" data-move="-1" aria-label="Nach oben">↑</button><button type="button" data-move="1" aria-label="Nach unten">↓</button></span>
               <a class="edit" href="?s=loesung&amp;slug=<?= e(rawurlencode($s['slug'])) ?>">Bearbeiten</a>
@@ -357,11 +382,7 @@ if ($section === 'impressum') $preview = '../impressum.html';
           <?= field('Schlusssatz', 'cta_text', $sp['cta_text'], ['type' => 'textarea', 'rows' => 2]) ?>
           <?= field('Link-Text (öffnet E-Mail)', 'cta_link', $sp['cta_link'], ['type' => 'textarea', 'rows' => 2]) ?>
         </div>
-        <div class="row three">
-          <?= field('Überschrift Seitenspalte', 'more_heading', $sp['more_heading']) ?>
-          <?= field('Bezeichnung «Heute»', 'today_label', $sp['today_label']) ?>
-          <?= field('Bezeichnung «Passt für»', 'fits_label', $sp['fits_label']) ?>
-        </div>
+        <?= field('Überschrift Seitenspalte', 'more_heading', $sp['more_heading']) ?>
       </fieldset>
     <?= save_button() ?>
 
@@ -372,10 +393,7 @@ if ($section === 'impressum') $preview = '../impressum.html';
       <input type="hidden" name="token" value="<?= e($token) ?>"><input type="hidden" name="action" value="solution">
       <fieldset>
         <legend>Kachel auf der Startseite</legend>
-        <div class="row tint-row">
-          <?= field('Titel', 'tile_title', $s['tile_title'], ['required' => true]) ?>
-          <?= field('Farbton', 'tint', $s['tint'], ['type' => 'color', 'class' => 'narrow']) ?>
-        </div>
+        <?= field('Titel', 'tile_title', $s['tile_title'], ['required' => true]) ?>
         <?= field('Kurztext', 'tile_text', $s['tile_text'], ['type' => 'textarea', 'max' => 140, 'hint' => 'Ein bis zwei Sätze.']) ?>
       </fieldset>
       <fieldset>
@@ -389,10 +407,7 @@ if ($section === 'impressum') $preview = '../impressum.html';
               <div class="item-head"><span class="num"></span><div class="item-tools"><button type="button" data-move="-1" aria-label="Nach oben">↑</button><button type="button" data-move="1" aria-label="Nach unten">↓</button><button type="button" data-remove aria-label="Entfernen">✕</button></div></div>
               <?= field('Titel', "examples[$j][title]", $ex['title']) ?>
               <?= field('Was das Tool macht', "examples[$j][text]", $ex['text'], ['type' => 'textarea', 'rows' => 3]) ?>
-              <div class="row">
-                <?= field('Heute oft', "examples[$j][today]", $ex['today']) ?>
-                <?= field('Passt für', "examples[$j][fits]", $ex['fits']) ?>
-              </div>
+              <?= points_editor("examples[$j][points]", $ex['points'] ?? []) ?>
             </div>
           <?php endforeach ?>
           <template>
@@ -400,7 +415,7 @@ if ($section === 'impressum') $preview = '../impressum.html';
               <div class="item-head"><span class="num"></span><div class="item-tools"><button type="button" data-move="-1" aria-label="Nach oben">↑</button><button type="button" data-move="1" aria-label="Nach unten">↓</button><button type="button" data-remove aria-label="Entfernen">✕</button></div></div>
               <?= field('Titel', 'examples[__][title]', '') ?>
               <?= field('Was das Tool macht', 'examples[__][text]', '', ['type' => 'textarea', 'rows' => 3]) ?>
-              <div class="row"><?= field('Heute oft', 'examples[__][today]', '') ?><?= field('Passt für', 'examples[__][fits]', '') ?></div>
+              <?= points_editor('examples[__][points]', []) ?>
             </div>
           </template>
           <button type="button" class="add" data-add>+ Beispiel hinzufügen</button>
