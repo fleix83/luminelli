@@ -684,14 +684,18 @@
                     ]
                 }
             ],
-            "modified": "2026-11-30"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "privatpersonen",
+                "alt": "Die Basler Fähri mit weissem Dach überquert den grünen Rhein."
+            }
         }
     ],
     "solution_page": {
         "cta_text": "Ihr Ablauf ist nicht dabei? Das ist der Normalfall, jede Lösung wird für Sie gebaut.",
         "cta_link": "Unverbindlich anfragen",
         "more_heading": "Weitere Lösungen",
-        "examples_heading": "Was ich für Sie bauen kann"
+        "examples_heading": "Beispiele für Ihre Lösung"
     },
     "imprint": {
         "seo": {
