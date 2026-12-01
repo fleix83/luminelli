@@ -163,8 +163,19 @@ function site_header(array $c, string $b, string $home): string
         . "        <a href=\"{$home}#loesungen\">Lösungen</a>\n"
         . "        <a href=\"{$home}#arbeitsweise\">Arbeitsweise</a>\n"
         . "      </nav>\n"
-        . "      <a class=\"phone\" href=\"tel:" . phone_href($f['phone']) . "\"><img src=\"{$b}assets/img/phone.svg\" width=\"16\" height=\"16\" alt=\"\">" . phone_html($f['phone']) . "</a>\n"
+        . "      <div class=\"top-contact\">\n"
+        . "        <a class=\"phone\" href=\"tel:" . phone_href($f['phone']) . "\"><img src=\"{$b}assets/img/phone.svg\" width=\"16\" height=\"16\" alt=\"\">" . phone_html($f['phone']) . "</a>\n"
+        . top_mail($f, $b)
+        . "      </div>\n"
         . "    </div>\n  </header>\n\n";
+}
+
+/** Header e-mail with mail icon (mobile only, see site.css). */
+function top_mail(array $f, string $b): string
+{
+    $addr = e($f['header_email'] ?? '');
+    if ($addr === '') return '';
+    return "        <a class=\"mail\" href=\"mailto:$addr\" data-copy=\"$addr\"><img src=\"{$b}assets/img/mail.svg\" width=\"16\" height=\"16\" alt=\"\">$addr</a>\n";
 }
 
 function mailto(array $c): string

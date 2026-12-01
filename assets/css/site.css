@@ -146,19 +146,19 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   pointer-events: none;
 }
 .top-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); padding-bottom: var(--s-1); }
-.brand { display: block; margin-top: var(--s-3); }
+.brand { display: block; margin-top: -6px; }
 .brand img { width: 94px; }
-.phone {
+.top-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: -8px; }
+.phone, .mail {
   display: inline-flex; align-items: center; gap: 6px;
-  margin-top: -8px;
   color: var(--blue);
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
-.phone img { width: 15px; height: 15px; }
-.phone:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: .2em; }
+.phone img, .mail img { width: 15px; height: 15px; }
+.phone:hover, .mail:hover { text-decoration: underline; text-decoration-color: var(--blue); text-underline-offset: .2em; }
 .top-nav { display: none; }
 
 /* ---------- Hero ---------- */
@@ -385,7 +385,9 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   .top-nav { display: flex; gap: var(--s-4); margin-left: auto; font-family: var(--font-title); font-weight: 500; font-size: 17px; }
   .top-nav a { text-decoration: none; }
   .top-nav a:hover { color: var(--blue); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: .3em; }
-  .phone { margin: 0 0 0 var(--s-4); font-size: 15px; }
+  .top-contact { margin: 0 0 0 var(--s-4); }
+  .phone { font-size: 15px; }
+  .mail { display: none; }   /* mobile only */
 
   .hero { padding-top: calc(var(--s-6) + var(--s-4)); }
   .hero .eyebrow { margin-left: 0; }

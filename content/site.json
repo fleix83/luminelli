@@ -21,7 +21,8 @@
         "knows_about": "Massgeschneiderte Software\nWebtools\nWebapplikationen\nKI-gestützte Softwareentwicklung",
         "area_served": "Basel-Stadt\nBasel-Landschaft\nSchweiz",
         "geo_region": "CH-BS",
-        "geo_placename": "Basel"
+        "geo_placename": "Basel",
+        "header_email": "griezi@luminelli.ch"
     },
     "home": {
         "seo": {
@@ -742,6 +743,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 23
+        "asset_version": 25
     }
 }
