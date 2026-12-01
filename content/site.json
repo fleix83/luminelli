@@ -31,22 +31,86 @@
             "og_description": "Zahlen Sie für Software, die nicht zu Ihnen passt? Mit KI ist Softwareentwicklung heute deutlich schneller und günstiger. Massgeschneiderte Webtools für KMU, Institutionen, Vereine und Selbständige.",
             "og_image_alt": "Studio Luminelli: Zahlen Sie für Software, die nicht zu Ihnen passt?"
         },
-        "h1": "Zahlen Sie für **Software**, die nicht zu Ihnen passt? Oder fragen Sie sich, ob es nicht günstiger ginge?",
+        "h1": "Software auf Mass",
         "paragraphs": [
-            "Teure Abos, starre Standardlösungen, hohe {IT-Rechnungen}: Das war lange der Preis für digitale Werkzeuge. **Mit KI ist Softwareentwicklung heute deutlich schneller und günstiger.** Im Mittelpunkt steht nicht mehr der Code oder das Budget, sondern Ihr Bedürfnis.",
-            "Ich setze seit drei Jahren massgeschneiderte **Webtools** für **KMU**, **Institutionen**, **Vereine** und **Selbständige**~um."
+            "Zahlen Sie für Software, die nicht zu Ihnen passt? Oder fragen Sie sich, ob es nicht günstiger ginge? Dank der KI-Revolution sollten nervige und teure Standardlösungen der Vergangenheit angehören. **Als Partner am Puls der Technologie helfe ich Ihnen, von dieser Entwicklung zu profitieren.**"
         ],
-        "cta_text": "Gerne arbeite ich mit Ihnen persönlich an einer guten Lösung.",
-        "cta_link": "Fragen Sie mich unverbindlich an.",
+        "cta_text": "Gerne arbeite ich mit Ihnen persönlich an einer guten Lösung. Das erste Gespräch ist kostenlos und unverbindlich.",
+        "cta_link": "Unverbindlich anfragen",
         "mail_subject": "Anfrage an Studio Luminelli",
         "solutions_heading": "Lösungen",
-        "modified": "2026-11-18"
+        "modified": "2026-12-01",
+        "eyebrow": "Aus Basel",
+        "button_more": "Mehr erfahren",
+        "button_contact": "Kontaktieren",
+        "promises": [
+            {
+                "icon": "analyse",
+                "title": "Kostenloses\nAnalysegespräch"
+            },
+            {
+                "icon": "festpreis",
+                "title": "Festpreis-\nOfferte"
+            },
+            {
+                "icon": "schweiz",
+                "title": "Hosting in\nder Schweiz"
+            }
+        ],
+        "advantage": {
+            "heading": "Ihr Vorteil\nmit Agentic Coding",
+            "text": "Bisher wurde jede Zeile einer Software von Hand geschrieben. Ein intellektuelles Kunsthandwerk, das seinen Preis hatte, zeitlich und finanziell. Entsprechend musste man als kleine Organisation Kompromisse hinnehmen. Heute übernimmt der KI-Agent das Coden, und er arbeitet beinahe gratis und atemberaubend schnell. **Agentic Coding bedeutet deshalb für Sie ganz einfach: günstigere Software, schneller und auf Mass.**"
+        },
+        "values": [
+            {
+                "title": "Persönlich",
+                "text": "Tools ganz auf Sie zugeschnitten"
+            },
+            {
+                "title": "Günstig",
+                "text": "Das Budget wird zweitrangig"
+            },
+            {
+                "title": "Schnell",
+                "text": "Innerhalb von Tagen und Wochen"
+            }
+        ],
+        "method": {
+            "heading": "Meine Arbeitsweise",
+            "steps": [
+                {
+                    "title": "Entwicklung auf Mass",
+                    "text": "Ihre Lösung ist immer Massarbeit. Ich analysiere Ihre Bedürfnisse und Ihre Prozesse und orientiere mich an dem, was Ihre Abläufe wirklich verbessert."
+                },
+                {
+                    "title": "Zuhören",
+                    "text": "Bevor ich irgendetwas mache, höre ich Ihnen zu. Was sind Ihre Painpoints, was sind Ihre Bedürfnisse? Wie soll sich Ihre Wunschlösung anfühlen? Was brauchen Sie wirklich, und was nicht?"
+                },
+                {
+                    "title": "Persönlicher Kontakt",
+                    "text": "Bei mir sprechen Sie direkt mit dem Entwickler. Ihre Wünsche und Bedürfnisse fliessen auf direktem Weg in Ihre Lösung ein. Bestehende Umsetzungen können unkompliziert und zeitnah angepasst werden."
+                },
+                {
+                    "title": "Qualität",
+                    "text": "Es ist mein professioneller und persönlicher Anspruch, Ihre Lösung funktional und visuell in höchster Qualität umzusetzen."
+                },
+                {
+                    "title": "Sicherheit & Datenschutz",
+                    "text": "Ich setze ausschliesslich Lösungen um, bei denen ich guten Gewissens die Sicherheit gewährleisten kann. Dies gilt für die Cyber Security und für den Datenschutz. Projekte mit erhöhten Anforderungen an die Sicherheit nehme ich zu Ihrem Schutz nicht an."
+                }
+            ]
+        },
+        "cta_heading": "Reden wir über Ihre Lösung.",
+        "hero_image": {
+            "file": "leder",
+            "alt": "Hände schneiden mit einer Schere ein Stück Leder zu."
+        }
     },
     "solutions": [
         {
             "slug": "kmu",
             "tile_title": "Für KMU",
-            "tile_text": "Ihre Kundschaft bucht online, Ihr Team erfasst vor Ort. Weniger Telefon, Zettel und Excel im Alltag.",
+            "tile_text": "Bei KMU stehen Kosten, Effizienz und Zuverlässigkeit einer Lösung im Vordergrund. Sind diese Faktoren für Sie in der richtigen Balance?",
             "title": "Lösungen für KMU und Gewerbe",
             "seo_description": "Ihre Kundschaft bucht online, Ihr Team erfasst vor Ort. Weniger Telefon, Zettel und Excel im Alltag. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Gerade für KMU ist die IT ein echter Kostentreiber. Auch kleinste Anpassungen am System gehen ins Geld. Die Implementierung neuer Features sowieso. Heute kann man sich aber getrost die Frage stellen: brauchen wir für dieses Tool wirklich einen ausgebildeten Spezialisten? Muss es die bewährte aber eigentlich zu teure Branchenlösung sein? Was haben wir noch für Optionen, um unser IT-Budget zu verschlanken und die Produktivität gleichzeitig zu erhöhen?\n\nFür folgende Themen haben Sie bestimmt schon eine Lösung. Die Frage ist nur: ist sie massgeschneidert genug und ist sie günstig genug?",
@@ -142,12 +206,16 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "kmu",
+                "alt": "Schaufenster der Bäckerei Kult mit Brot, Gipfeli und Patisserie."
+            }
         },
         {
             "slug": "gemeinden",
             "tile_title": "Für Gemeinden",
-            "tile_text": "Kleine Online-Dienste, die Ihre Verwaltung entlasten und der Bevölkerung den Weg an den Schalter ersparen.",
+            "tile_text": "In Gemeinden werden täglich viele sich wiederholende Prozesse abgewickelt. Sind diese Prozesse praktisch? Oder könnte mit neuen Lösungen etwas erleichtert werden?",
             "title": "Lösungen für Gemeinden",
             "seo_description": "Kleine Online-Dienste, die Ihre Verwaltung entlasten und der Bevölkerung den Weg an den Schalter ersparen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Gemeinden bieten deutlich weniger Online-Dienste an als Kantone, oft fehlt schlicht das Personal. Kleine Webtools passen dort, wo heute PDF-Formulare, Telefon und Excel einen Teilprozess tragen.",
@@ -233,12 +301,16 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "gemeinden",
+                "alt": "Die Kirche von Bettingen über Obstbäumen und einer Frühlingswiese."
+            }
         },
         {
             "slug": "vereine",
             "tile_title": "Für Vereine",
-            "tile_text": "Helferpläne, Anmeldungen und Reservationen, die sich fast von selbst organisieren. Das entlastet Vorstand und Freiwillige.",
+            "tile_text": "Sie sind ein Verein und haben zu viel Arbeit auf zu wenige Nasen verteilt? Oder die gewünschten Lösungen sind einfach zu teuer? Vielleicht lohnt es sich, diese Umstände nochmals zu überprüfen.",
             "title": "Lösungen für Vereine und Verbände",
             "seo_description": "Helferpläne, Anmeldungen und Reservationen, die sich fast von selbst organisieren. Das entlastet Vorstand und Freiwillige. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "In der Schweiz gibt es rund 100'000 Vereine, getragen von Freiwilligen. Ein Ehrenamt kostet schnell elf Stunden im Monat, und viel davon ist Administration. Jede Stunde, die ein Werkzeug spart, entlastet Ihre Leute.",
@@ -325,12 +397,16 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "vereine",
+                "alt": "Leuchtende Laternen an der Basler Fasnacht in einer Altstadtgasse."
+            }
         },
         {
             "slug": "institutionen",
             "tile_title": "Für Institutionen",
-            "tile_text": "Einsatzpläne, Kursanmeldungen und Statistik für Schulen, Beratungsstellen, Kirchgemeinden, Museen und Stiftungen.",
+            "tile_text": "Ihnen ist als Institution wichtig, Ihre Werte zu repräsentieren? Sie würden gerne Ihre administrativen Abläufe optimieren, um dadurch flexibler zu werden?",
             "title": "Lösungen für Institutionen",
             "seo_description": "Einsatzpläne, Kursanmeldungen und Statistik für Schulen, Beratungsstellen, Kirchgemeinden, Museen und Stiftungen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Soziale Einrichtungen, Schulen, Kirchgemeinden, Museen, Bibliotheken und Stiftungen arbeiten an ihrer Digitalisierung. Im Alltag laufen Anmeldungen trotzdem oft über PDF per E-Mail. Kleine Werkzeuge schliessen diese Lücken.",
@@ -417,12 +493,16 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "institutionen",
+                "alt": "Moderner Holzbau mit grossen Fensterfronten unter blauem Himmel."
+            }
         },
         {
             "slug": "selbstaendige",
             "tile_title": "Für Selbständige",
-            "tile_text": "Schlanke Werkzeuge für Kulturschaffende und Freelancer, die zu Ihrer Arbeit und zu Ihrem Budget passen.",
+            "tile_text": "Selbständige brauchen Tools, die ihnen möglichst viel Arbeit abnehmen, die Motivation hochhalten und helfen, die Übersicht zu behalten. Haben Sie sich schon überlegt, Ihre Werkzeuge in einem System zu vereinheitlichen? Einem System, genau für Sie?",
             "title": "Lösungen für Selbständige und Kulturschaffende",
             "seo_description": "Schlanke Werkzeuge für Kulturschaffende und Freelancer, die zu Ihrer Arbeit und zu Ihrem Budget passen. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Kulturschaffende und Freelancer brauchen günstige, schlanke Werkzeuge. Gleichzeitig steigen die Anforderungen an Gesuche, Budgets und Honorare. Ein eigenes kleines Tool hält Ordnung, wo eine grosse Software zu viel wäre.",
@@ -509,12 +589,16 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-12-01",
+            "hero_image": {
+                "file": "selbstaendige",
+                "alt": "Eine Frau schreibt am Tablet mit Tastatur, daneben Orangensaft und Notizen."
+            }
         },
         {
             "slug": "privatpersonen",
             "tile_title": "Für Privatpersonen",
-            "tile_text": "Fest-Website, Waschplan oder Ferienhaus der Familie: Ordnung und Gemeinschaft rund um Familie, Haus und Hobby.",
+            "tile_text": "Fest-Website, Waschplan oder Ferienhaus der Familie: Bei Ihnen geht es weniger um Effizienz als um Ordnung und Gemeinschaft. Auch dafür gibt es eine kleine, passende Lösung.",
             "title": "Lösungen für Privatpersonen",
             "seo_description": "Fest-Website, Waschplan oder Ferienhaus der Familie: Ordnung und Gemeinschaft rund um Familie, Haus und Hobby. Beispiele für massgeschneiderte Webtools von Studio Luminelli in Basel.",
             "intro": "Bei Privatpersonen geht es seltener um Effizienz als um Ordnung und Gemeinschaft. Viele Abläufe rund um Familie, Haus und Hobby laufen noch auf Papier oder im Gruppenchat.",
@@ -600,13 +684,14 @@
                     ]
                 }
             ],
-            "modified": "2026-11-18"
+            "modified": "2026-11-30"
         }
     ],
     "solution_page": {
         "cta_text": "Ihr Ablauf ist nicht dabei? Das ist der Normalfall, jede Lösung wird für Sie gebaut.",
-        "cta_link": "Fragen Sie mich unverbindlich an.",
-        "more_heading": "Weitere Lösungen"
+        "cta_link": "Unverbindlich anfragen",
+        "more_heading": "Weitere Lösungen",
+        "examples_heading": "Was ich für Sie bauen kann"
     },
     "imprint": {
         "seo": {
@@ -637,7 +722,7 @@
             }
         ],
         "stand": "Stand: November 2026",
-        "modified": "2026-11-11"
+        "modified": "2026-11-30"
     },
     "notfound": {
         "title": "Seite nicht gefunden | Studio Luminelli",
@@ -653,6 +738,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 17
+        "asset_version": 22
     }
 }

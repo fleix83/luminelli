@@ -18,7 +18,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
 
 ## Lösungen
 
-- [Lösungen für KMU und Gewerbe](https://luminelli.ch/loesungen/kmu.html): Ihre Kundschaft bucht online, Ihr Team erfasst vor Ort. Weniger Telefon, Zettel und Excel im Alltag.
+- [Lösungen für KMU und Gewerbe](https://luminelli.ch/loesungen/kmu.html): Bei KMU stehen Kosten, Effizienz und Zuverlässigkeit einer Lösung im Vordergrund. Sind diese Faktoren für Sie in der richtigen Balance?
   - Buchungssystem: Ihre Kundschaft bucht freie Termine selbst, rund um die Uhr. Bestätigung und Erinnerung gehen automatisch per E-Mail raus, eine Absage ist mit einem Klick erledigt.
   - Preisrechner statt Rückruf: Interessierte stellen ihr Angebot online zusammen und sehen sofort einen Richtpreis. Bei Ihnen landet eine vollständige Anfrage statt eines verpassten Anrufs.
   - Rapport auf Smartphone: Stunden, Material und Fotos direkt vor Ort erfassen und vom Kunden unterschreiben lassen. Das Büro erhält ein fertiges PDF für die Rechnung.
@@ -29,7 +29,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
   - Wartungserinnerung: Eine Kundenliste mit Fälligkeiten. Kundschaft und Team werden rechtzeitig erinnert.
   - Alle Anfragen an einem Ort: Anfragen aus E-Mail, Telefon und Social Media landen in einer Liste mit Status und Wiedervorlage.
   - Ihr eigenes CMS, massgeschneidert: CMS bestehen heute oft aus riesigen, komplexen Systemen wie Wordpress, Sitecore, Typo 3 oder Abo-Plattformen wie Squarespace und Wix.  Diese Systeme haben alle eines gemeinsam: nur ein Bruchteil ihrer Funktionalität wird im Einzelfall benötigt, der Einarbeitungsaufwand ist hoch ebenso wie die benötigten Klicks für das Updaten der Online Präsenz. Ein massgeschneidertes CMS deckt genau das ab, was sie benötigen und kann zusätzlich erweitert oder im Detail an ihre Arbeitsabläufe angepasst werden. Das Resultat ist eine bessere Arbeitserfahrung und höhere Produktivität.
-- [Lösungen für Gemeinden](https://luminelli.ch/loesungen/gemeinden.html): Kleine Online-Dienste, die Ihre Verwaltung entlasten und der Bevölkerung den Weg an den Schalter ersparen.
+- [Lösungen für Gemeinden](https://luminelli.ch/loesungen/gemeinden.html): In Gemeinden werden täglich viele sich wiederholende Prozesse abgewickelt. Sind diese Prozesse praktisch? Oder könnte mit neuen Lösungen etwas erleichtert werden?
   - Räume reservieren: Belegungsplan online, provisorische Reservation mit wenigen Klicks, Bestätigung und Rechnung automatisch. Für Mehrzweckhalle, Singsaal oder Gemeindesaal.
   - Mängel melden mit Foto: Schlagloch, defekte Lampe, wilde Deponie: Meldung mit Foto und Standort, Weiterleitung an den Werkhof, der Stand ist für die Meldenden sichtbar.
   - Termine am Schalter: Termin mit Anliegen online buchen, dazu eine Checkliste der mitzubringenden Unterlagen.
@@ -39,7 +39,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
   - Wartelisten: Position einsehen, Bestätigung erhalten, jährliche Rückfrage automatisch.
   - Einsatzplan fürs Wahlbüro: Einsätze verteilen, bestätigen lassen und rechtzeitig erinnern.
   - CMS, massgeschneidert: Die Verwaltung pflegt News, Öffnungszeiten, Anlässe und Formulare selbst, mit Rollen pro Abteilung und Freigabe vor der Veröffentlichung.
-- [Lösungen für Vereine und Verbände](https://luminelli.ch/loesungen/vereine.html): Helferpläne, Anmeldungen und Reservationen, die sich fast von selbst organisieren. Das entlastet Vorstand und Freiwillige.
+- [Lösungen für Vereine und Verbände](https://luminelli.ch/loesungen/vereine.html): Sie sind ein Verein und haben zu viel Arbeit auf zu wenige Nasen verteilt? Oder die gewünschten Lösungen sind einfach zu teuer? Vielleicht lohnt es sich, diese Umstände nochmals zu überprüfen.
   - Helferplan fürs Fest: Helferinnen und Helfer tragen sich selbst in Schichten ein und werden rechtzeitig erinnert. Sie sehen auf einen Blick, wo noch Leute fehlen.
   - Anmeldung für Anlässe: Anmeldung mit Menüwahl, Teilnehmerliste und Namensschilder in einem Ablauf.
   - Platz- und Hallenreservation: Online-Belegung mit Ihren Regeln, etwa höchstens zwei Buchungen pro Woche, Gäste inklusive.
@@ -49,7 +49,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
   - Spesen und Belege: Beleg fotografieren, Freigabe durch den Kassier, Export für die Buchhaltung.
   - Mitglieder pflegen ihre Daten selbst: Mitglieder ändern Adresse und Kontaktdaten selbst, der Vorstand sieht immer den aktuellen Stand.
   - CMS, massgeschneidert: Der Vorstand pflegt Anlässe, Resultate, Berichte und Sponsoren selbst, ohne Technikkenntnisse. Die Übergabe an den nächsten Vorstand ist einfach.
-- [Lösungen für Institutionen](https://luminelli.ch/loesungen/institutionen.html): Einsatzpläne, Kursanmeldungen und Statistik für Schulen, Beratungsstellen, Kirchgemeinden, Museen und Stiftungen.
+- [Lösungen für Institutionen](https://luminelli.ch/loesungen/institutionen.html): Ihnen ist als Institution wichtig, Ihre Werte zu repräsentieren? Sie würden gerne Ihre administrativen Abläufe optimieren, um dadurch flexibler zu werden?
   - Einsatzplan für Team und Freiwillige: Dienste planen, tauschen und bestätigen, mit einer Übersicht pro Woche. Bei einer Basler Beratungsstelle bereits im Einsatz.
   - Ihre Zahlen auf einen Blick: Kontakte anonym nach Thema erfassen und als Statistik auswerten, bereit für Jahresbericht und Geldgeber.
   - Kursanmeldung mit Warteliste: Anmeldung, Warteliste rückt automatisch nach, Präsenz und Teilnahmebestätigung.
@@ -59,7 +59,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
   - Führungen und Gruppen: Datum, Gruppengrösse und Sprache wählen, Bestätigung und Rechnung folgen automatisch.
   - Angebotsverzeichnis: Fachstellen und Angebote durchsuchbar an einem Ort, mit Filter nach Region, Thema und Sprache.
   - CMS, massgeschneidert: Ihr Team pflegt Angebote, Kursdaten, Stellen und Jahresbericht selbst, mit klaren Zuständigkeiten pro Bereich.
-- [Lösungen für Selbständige und Kulturschaffende](https://luminelli.ch/loesungen/selbstaendige.html): Schlanke Werkzeuge für Kulturschaffende und Freelancer, die zu Ihrer Arbeit und zu Ihrem Budget passen.
+- [Lösungen für Selbständige und Kulturschaffende](https://luminelli.ch/loesungen/selbstaendige.html): Selbständige brauchen Tools, die ihnen möglichst viel Arbeit abnehmen, die Motivation hochhalten und helfen, die Übersicht zu behalten. Haben Sie sich schon überlegt, Ihre Werkzeuge in einem System zu vereinheitlichen? Einem System, genau für Sie?
   - Werkverzeichnis und Portfolio: Werke mit Bild, Mass, Preis und Status erfassen, Ausstellungen dokumentieren und ausgewählte Arbeiten online zeigen, mit Anfrage direkt zum Werk.
   - Fördergesuche im Griff: Stiftungen, Fristen, Unterlagen und Zusagen an einem Ort, bereit für das nächste Gesuch.
   - Budget- und Honorarrechner: Projektbudget mit Honoraren nach den Empfehlungen der Berufsverbände, als Export fürs Gesuch.
@@ -69,7 +69,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
   - Plätze für kleine Anlässe: Plätze reservieren, Warteliste, Liste für die Abendkasse.
   - Projektzeit erfassen: Zeit pro Projekt erfassen, als Übersicht und Grundlage für die Rechnung.
   - CMS, massgeschneidert: Portfolio, Termine, Presse und Kontakt selbst aktuell halten, in Ihrem eigenen Design statt in einer Baukastenvorlage.
-- [Lösungen für Privatpersonen](https://luminelli.ch/loesungen/privatpersonen.html): Fest-Website, Waschplan oder Ferienhaus der Familie: Ordnung und Gemeinschaft rund um Familie, Haus und Hobby.
+- [Lösungen für Privatpersonen](https://luminelli.ch/loesungen/privatpersonen.html): Fest-Website, Waschplan oder Ferienhaus der Familie: Bei Ihnen geht es weniger um Effizienz als um Ordnung und Gemeinschaft. Auch dafür gibt es eine kleine, passende Lösung.
   - Ihr Fest, Ihre Website: Einladung, Anmeldung mit Menüwahl, Mitfahrbörse und Fotoalbum für Hochzeit, Jubiläum oder Klassentreffen.
   - Digitaler Waschplan: Zeitfenster reservieren, tauschen und erinnert werden.
   - Ferienhaus der Familie: Belegungskalender, Regeln, Kostenaufteilung und Putzliste an einem Ort.

@@ -81,22 +81,27 @@ function json_ld(array $data): string
 
 /* ---------- Shared page parts ---------- */
 
-function logo(string $home, bool $linked): string
+/** "Für KMU" -> "KMU": the audience word that gets the red underline. */
+function audience(array $sol): string
 {
-    $inner = rtrim((string) file_get_contents(__DIR__ . '/templates/logo-inner.svg'));
-    if (!$linked) {
-        return "    <header class=\"brand\">\n      <svg class=\"luminelli-logo\" width=\"101\" height=\"76\" viewBox=\"0 0 101 76\" role=\"img\" aria-label=\"Studio Luminelli\">\n$inner\n      </svg>\n    </header>\n";
-    }
-    return "    <header class=\"brand\">\n      <a href=\"$home\" aria-label=\"Studio Luminelli, zur Startseite\"><svg class=\"luminelli-logo\" width=\"101\" height=\"76\" viewBox=\"0 0 101 76\" aria-hidden=\"true\" focusable=\"false\">\n$inner\n      </svg></a>\n    </header>\n";
+    return preg_replace('/^für\s+/iu', '', trim($sol['tile_title']));
+}
+
+/** "Lösungen für <u>KMU</u>": the audience word carries a hand-drawn red line (three shapes, by position). */
+function solution_heading(array $sol, int $i): string
+{
+    $n = $i % 3 + 1;
+    return 'Lösungen für <span class="swoosh swoosh-' . $n . '">' . md(audience($sol)) . '</span>';
 }
 
 /**
- * <head> for all indexable pages.
- * $p: base ('' or '../'), path (URL path), title, description, og_title, og_description, og_image_alt, extra (raw), jsonld (raw)
+ * <head> for all pages.
+ * $p: base ('' or '../' or '/'), path (URL path), title, title_html, description, description_html,
+ *     og_title, og_description, og_image_alt, robots, extra (raw), jsonld (raw)
  */
 function head(array $c, array $p): string
 {
-    $p += ['styles' => ''];
+    $p += ['extra' => '', 'jsonld' => '', 'robots' => 'index, follow', 'description' => '', 'description_html' => ''];
     $f = $c['facts'];
     $v = (int) $c['settings']['asset_version'];
     $b = $p['base'];
@@ -105,28 +110,8 @@ function head(array $c, array $p): string
     $og_desc = e($p['og_description'] ?? $p['description']);
     $alt = e($p['og_image_alt'] ?? $f['name']);
     $site = rtrim($f['url'], '/');
-    return <<<HTML
-<!DOCTYPE html>
-<html lang="de-CH">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>{$p['title_html']}</title>
-  <meta name="description" content="{$p['description_html']}">
-  <link rel="canonical" href="$url">
-  <meta name="robots" content="{$p['robots']}">
-{$p['extra']}  <meta name="theme-color" content="#ffffff">
-  <meta name="format-detection" content="telephone=no">
-
-  <link rel="preload" href="{$b}assets/fonts/cormorant-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{$b}assets/fonts/cormorant-latin-700-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{$b}assets/css/site.css?v=$v">
-{$p['styles']}  <script src="{$b}assets/js/site.js?v=$v" defer></script>
-
-  <link rel="icon" href="{$b}assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="{$b}assets/img/favicon-32.png" sizes="32x32" type="image/png">
-  <link rel="apple-touch-icon" href="{$b}assets/img/apple-touch-icon.png">
-  <link rel="manifest" href="{$b}site.webmanifest">
+    $meta = $p['description_html'] !== '' ? "  <meta name=\"description\" content=\"{$p['description_html']}\">\n  <link rel=\"canonical\" href=\"$url\">\n" : '';
+    $og = $p['robots'] === 'noindex' ? '' : <<<HTML
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="de_CH">
@@ -140,9 +125,46 @@ function head(array $c, array $p): string
   <meta property="og:image:alt" content="$alt">
   <meta name="twitter:card" content="summary_large_image">
 
-{$p['jsonld']}</head>
+HTML;
+    return <<<HTML
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{$p['title_html']}</title>
+$meta  <meta name="robots" content="{$p['robots']}">
+{$p['extra']}  <meta name="theme-color" content="#e3efff">
+  <meta name="format-detection" content="telephone=no">
+
+  <link rel="preload" href="{$b}assets/fonts/quicksand-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{$b}assets/fonts/farro-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{$b}assets/css/site.css?v=$v">
+  <script src="{$b}assets/js/site.js?v=$v" defer></script>
+
+  <link rel="icon" href="{$b}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{$b}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{$b}assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="{$b}site.webmanifest">
+$og{$p['jsonld']}</head>
 
 HTML;
+}
+
+/** Top bar: logo, desktop navigation, phone. $b = base path, $home = link to the start page. */
+function site_header(array $c, string $b, string $home): string
+{
+    $f = $c['facts'];
+    return "  <a class=\"skip\" href=\"#inhalt\">Zum Inhalt springen</a>\n"
+        . "  <header class=\"top\">\n    <div class=\"wrap top-inner\">\n"
+        . "      <a class=\"brand\" href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-uni.png\" width=\"137\" height=\"104\" alt=\"\"></a>\n"
+        . "      <nav class=\"top-nav\" aria-label=\"Hauptnavigation\">\n"
+        . "        <a href=\"{$home}#vorteil\">Ihr Vorteil</a>\n"
+        . "        <a href=\"{$home}#loesungen\">Lösungen</a>\n"
+        . "        <a href=\"{$home}#arbeitsweise\">Arbeitsweise</a>\n"
+        . "      </nav>\n"
+        . "      <a class=\"phone\" href=\"tel:" . phone_href($f['phone']) . "\"><img src=\"{$b}assets/img/phone.svg\" width=\"16\" height=\"16\" alt=\"\">" . phone_html($f['phone']) . "</a>\n"
+        . "    </div>\n  </header>\n\n";
 }
 
 function mailto(array $c): string
@@ -151,11 +173,48 @@ function mailto(array $c): string
     return 'mailto:' . e($f['email']) . '?subject=' . rawurlencode($c['home']['mail_subject']);
 }
 
-function cta(array $c, string $text, string $link): string
+/** Closing invitation before the footer. */
+function cta_band(array $c, string $heading, string $text, string $link): string
 {
     $mail = e($c['facts']['email']);
-    return "      <p class=\"cta\"><span class=\"marked\">" . md($text) . " <a class=\"link\" href=\"" . mailto($c) . "\" data-copy=\"$mail\">" . md($link) . "</a></span></p>\n"
-        . "      <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n";
+    $f = $c['facts'];
+    return "    <section class=\"cta-band\" aria-labelledby=\"kontakt-titel\">\n      <div class=\"wrap cta-inner\">\n"
+        . "        <img class=\"cta-stars\" src=\"" . '%BASE%' . "assets/img/squiggle-stars.svg\" width=\"112\" height=\"30\" alt=\"\">\n"
+        . "        <h2 id=\"kontakt-titel\" class=\"title-l\">" . md($heading) . "</h2>\n"
+        . "        <p>" . md($text) . "</p>\n"
+        . "        <p class=\"buttons\"><a class=\"btn btn-primary\" href=\"" . mailto($c) . "\" data-copy=\"$mail\">" . md($link) . "</a>"
+        . "<a class=\"btn btn-secondary\" href=\"tel:" . phone_href($f['phone']) . "\" aria-label=\"Anrufen: " . e($f['phone']) . "\">Anrufen</a></p>\n"
+        . "        <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n"
+        . "      </div>\n    </section>\n\n";
+}
+
+function site_footer(array $c, string $b, string $home): string
+{
+    $f = $c['facts'];
+    $mail = e($f['email']);
+    $year = date('Y');
+    $out = "  <footer class=\"site-footer\">\n    <div class=\"wrap footer-grid\">\n"
+        . "      <div class=\"footer-brand\">\n"
+        . "        <a href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-uni.png\" width=\"137\" height=\"104\" alt=\"\"></a>\n"
+        . "        <p>Software auf Mass aus Basel. Persönlich, günstig und schnell umgesetzt.</p>\n"
+        . "      </div>\n"
+        . "      <div class=\"footer-col\">\n        <h2 class=\"footer-title\">Kontakt</h2>\n"
+        . "        <address>\n          <p>" . e($f['name']) . "<br>" . e($f['owner']) . "<br>" . e($f['street']) . "<br>" . e($f['postal_code'] . ' ' . $f['city']) . "</p>\n"
+        . "          <p><a href=\"tel:" . phone_href($f['phone']) . "\">" . phone_html($f['phone']) . "</a><br><a href=\"mailto:$mail\" data-copy=\"$mail\">$mail</a></p>\n"
+        . "        </address>\n      </div>\n"
+        . "      <nav class=\"footer-col\" aria-label=\"Lösungen\">\n        <h2 class=\"footer-title\">Lösungen</h2>\n        <ul>\n";
+    foreach ($c['solutions'] as $s) {
+        $out .= "          <li><a href=\"{$b}loesungen/" . e($s['slug']) . ".html\">" . md(audience($s)) . "</a></li>\n";
+    }
+    $out .= "        </ul>\n      </nav>\n"
+        . "      <nav class=\"footer-col\" aria-label=\"Studio\">\n        <h2 class=\"footer-title\">Studio</h2>\n        <ul>\n"
+        . "          <li><a href=\"{$home}#vorteil\">Ihr Vorteil</a></li>\n"
+        . "          <li><a href=\"{$home}#arbeitsweise\">Arbeitsweise</a></li>\n"
+        . "          <li><a href=\"{$b}impressum.html\">Impressum &amp; Datenschutz</a></li>\n"
+        . "        </ul>\n      </nav>\n    </div>\n"
+        . "    <div class=\"wrap footer-bottom\">\n      <p>© $year " . e($f['name']) . ", " . e($f['city']) . "</p>\n      <p>Ohne Cookies, ohne Tracking, gehostet in der Schweiz.</p>\n    </div>\n"
+        . "  </footer>\n";
+    return $out;
 }
 
 function webpage_ld(array $c, string $path, string $name, string $desc, string $modified): array
@@ -196,7 +255,7 @@ function render_home(array $c): string
                 'name' => $f['name'],
                 'alternateName' => $f['alternate_name'],
                 'url' => "$site/",
-                'logo' => ['@type' => 'ImageObject', 'url' => "$site/assets/img/logo.png", 'width' => 404, 'height' => 304],
+                'logo' => ['@type' => 'ImageObject', 'url' => "$site/assets/img/logo-uni.png", 'width' => 137, 'height' => 104],
                 'image' => "$site/assets/img/og-image.jpg",
                 'description' => $f['description'],
                 'email' => $f['email'],
@@ -281,69 +340,135 @@ function render_home(array $c): string
         'og_title' => $s['og_title'], 'og_description' => $s['og_description'], 'og_image_alt' => $s['og_image_alt'],
         'robots' => 'index, follow, max-image-preview:large, max-snippet:-1', 'extra' => $extra, 'jsonld' => json_ld($ld),
     ]);
-    $out .= "<body>\n  <div class=\"page\">\n" . logo('./', false) . "\n";
-    $out .= "    <main class=\"letter\">\n      <h1><span class=\"marked\">" . md($h['h1']) . "</span></h1>\n\n";
-    foreach ($h['paragraphs'] as $para) {
-        if (trim($para) !== '') {
-            $out .= "      <p><span class=\"marked\">" . md($para) . "</span></p>\n\n";
-        }
-    }
-    $out .= cta($c, $h['cta_text'], $h['cta_link']);
-    $out .= "    </main>\n\n" . sender($c) . "\n";
-    $out .= "    <section class=\"solutions\" id=\"loesungen\" aria-labelledby=\"loesungen-titel\">\n";
-    $out .= "      <h2 id=\"loesungen-titel\"><span>" . md($h['solutions_heading']) . "</span></h2>\n      <ul class=\"tiles\">\n";
-    foreach ($c['solutions'] as $sol) {
-        $slug = e($sol['slug']);
-        $out .= "        <li class=\"tile\">\n"
-            . "          <a href=\"loesungen/$slug.html\"><h3><span>" . md($sol['tile_title']) . "</span></h3><p>" . md($sol['tile_text']) . "</p></a>\n        </li>\n";
-    }
-    $out .= "      </ul>\n    </section>\n  </div>\n</body>\n</html>\n";
-    return $out;
-}
-
-function sender(array $c): string
-{
-    $f = $c['facts'];
     $mail = e($f['email']);
-    return "    <footer class=\"sender\">\n      <address>\n"
-        . "        <p>" . e($f['name']) . "<br>" . e($f['street']) . "<br>" . e($f['postal_code'] . ' ' . $f['city']) . "</p>\n"
-        . "        <p class=\"contact\"><a href=\"tel:" . phone_href($f['phone']) . "\">" . phone_html($f['phone']) . "</a><br><a href=\"mailto:$mail\" data-copy=\"$mail\">$mail</a></p>\n"
-        . "      </address>\n      <p class=\"legal\"><a href=\"impressum.html\">Impressum &amp; Datenschutz</a></p>\n    </footer>\n";
+    $out .= "<body>\n" . site_header($c, '', './') . "  <main id=\"inhalt\">\n";
+
+    // Hero
+    $img = $h['hero_image'];
+    $out .= "    <section class=\"hero hero-home hero-photo\">\n"
+        . "      <img class=\"hero-media\" src=\"assets/img/" . e($img['file']) . "-1400.jpg\" srcset=\"assets/img/" . e($img['file']) . "-800.jpg 800w, assets/img/" . e($img['file']) . "-1400.jpg 1400w\" sizes=\"(min-width: 1000px) 46vw, 100vw\" width=\"1400\" height=\"1040\" alt=\"" . e($img['alt']) . "\" fetchpriority=\"high\">\n"
+        . "      <div class=\"wrap hero-inner\">\n        <div class=\"hero-text\">\n"
+        . "          <p class=\"eyebrow\">" . md($h['eyebrow']) . "</p>\n"
+        . "          <h1 class=\"title-hero\">" . md($h['h1']) . "</h1>\n";
+    foreach ($h['paragraphs'] as $para) {
+        if (trim($para) !== '') $out .= "          <p class=\"lead\">" . md($para) . "</p>\n";
+    }
+    $out .= "          <p class=\"buttons\"><a class=\"btn btn-primary\" href=\"#vorteil\">" . md($h['button_more']) . "</a>"
+        . "<a class=\"btn btn-secondary\" href=\"" . mailto($c) . "\" data-copy=\"$mail\">" . md($h['button_contact']) . "</a></p>\n"
+        . "          <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n"
+        . "        </div>\n"
+        . "      </div>\n    </section>\n\n";
+
+    // Promise bar
+    $out .= "    <section class=\"promises\" aria-label=\"Was Sie erwarten dürfen\">\n      <ul class=\"wrap promise-list\">\n";
+    foreach ($h['promises'] as $pr) {
+        $out .= "        <li><img src=\"assets/img/icon-" . e($pr['icon']) . ".svg\" width=\"72\" height=\"64\" alt=\"\"><span>" . md($pr['title']) . "</span></li>\n";
+    }
+    $out .= "      </ul>\n    </section>\n\n";
+
+    // Advantage + values
+    $a = $h['advantage'];
+    $out .= "    <section class=\"section advantage\" id=\"vorteil\" aria-labelledby=\"vorteil-titel\">\n      <div class=\"wrap split\">\n"
+        . "        <h2 id=\"vorteil-titel\" class=\"title-l\">" . md($a['heading']) . "</h2>\n"
+        . "        <div class=\"split-body\">\n          <p>" . md($a['text']) . "</p>\n        </div>\n      </div>\n"
+        . "      <ul class=\"wrap values\">\n";
+    foreach ($h['values'] as $val) {
+        $out .= "        <li><strong>" . md($val['title']) . "</strong><span>" . md($val['text']) . "</span><img src=\"assets/img/squiggle-stars.svg\" width=\"112\" height=\"30\" alt=\"\"></li>\n";
+    }
+    $out .= "      </ul>\n    </section>\n\n";
+
+    // Solutions
+    $out .= "    <section class=\"section solutions\" id=\"loesungen\" aria-labelledby=\"loesungen-titel\">\n      <div class=\"wrap\">\n"
+        . "        <h2 id=\"loesungen-titel\" class=\"title-l\">" . md($h['solutions_heading']) . "</h2>\n        <ul class=\"solution-list\">\n";
+    foreach ($c['solutions'] as $i => $sol) {
+        $href = 'loesungen/' . e($sol['slug']) . '.html';
+        $out .= "          <li>\n            <h3 class=\"title-s\"><a href=\"$href\">" . solution_heading($sol, $i) . "</a></h3>\n"
+            . "            <p>" . md($sol['tile_text']) . "&nbsp;<a class=\"more\" href=\"$href\" tabindex=\"-1\" aria-hidden=\"true\">Mehr…</a></p>\n          </li>\n";
+    }
+    $out .= "        </ul>\n      </div>\n    </section>\n\n";
+
+    // Method
+    $m = $h['method'];
+    $out .= "    <section class=\"section method\" id=\"arbeitsweise\" aria-labelledby=\"arbeitsweise-titel\">\n      <div class=\"wrap split\">\n"
+        . "        <h2 id=\"arbeitsweise-titel\" class=\"title-l\">" . md($m['heading']) . "</h2>\n        <ol class=\"split-body steps\">\n";
+    foreach ($m['steps'] as $st) {
+        $out .= "          <li>\n            <h3 class=\"title-m\">" . md($st['title']) . "</h3>\n            <p>" . md($st['text']) . "</p>\n          </li>\n";
+    }
+    $out .= "        </ol>\n      </div>\n    </section>\n\n";
+
+    $out .= str_replace('%BASE%', '', cta_band($c, $h['cta_heading'], $h['cta_text'], $h['cta_link']));
+    $out .= "  </main>\n\n" . site_footer($c, '', './') . "</body>\n</html>\n";
+    return $out;
 }
 
 function render_solution(array $c, array $sol): string
 {
     $sp = $c['solution_page'];
+    $i = (int) array_search($sol['slug'], array_column($c['solutions'], 'slug'), true);
     $path = 'loesungen/' . $sol['slug'] . '.html';
     $ld = webpage_ld($c, $path, $sol['title'] . ' | ' . $c['facts']['name'], $sol['seo_description'], $sol['modified']);
+    $ld['breadcrumb'] = [
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => [
+            ['@type' => 'ListItem', 'position' => 1, 'name' => 'Startseite', 'item' => rtrim($c['facts']['url'], '/') . '/'],
+            ['@type' => 'ListItem', 'position' => 2, 'name' => $sol['title']],
+        ],
+    ];
     $out = head($c, [
         'base' => '../', 'path' => $path, 'title' => $sol['title'], 'title_html' => e($sol['title'] . ' | ' . $c['facts']['name']),
         'description' => $sol['seo_description'], 'description_html' => e($sol['seo_description']),
-        'og_title' => $sol['title'], 'og_description' => $sol['seo_description'],
-        'robots' => 'index, follow', 'extra' => '', 'styles' => '', 'jsonld' => json_ld($ld),
+        'og_title' => $sol['title'], 'og_description' => $sol['seo_description'], 'jsonld' => json_ld($ld),
     ]);
-    $out .= "<body>\n  <div class=\"page\">\n" . logo('../', true) . "\n";
-    $out .= "    <main class=\"letter doc solution-page\">\n      <h1>" . md($sol['title']) . "</h1>\n\n";
-    $out .= "      <p class=\"lead\"><span class=\"marked\">" . md($sol['intro']) . "</span></p>\n\n      <ul class=\"examples\">\n";
+    $mail = e($c['facts']['email']);
+    $out .= "<body>\n" . site_header($c, '../', '../') . "  <main id=\"inhalt\">\n";
+    $photo = $sol['hero_image'] ?? null;
+    if ($photo) {
+        $f = '../assets/img/loesungen/' . e($photo['file']);
+        $out .= "    <section class=\"hero hero-sub hero-photo\">\n"
+            . "      <picture class=\"hero-picture\">\n"
+            . "        <source media=\"(min-width: 1000px)\" srcset=\"$f-tall-1100.jpg\" width=\"1100\" height=\"1375\">\n"
+            . "        <img class=\"hero-media\" src=\"$f-wide-1400.jpg\" srcset=\"$f-wide-800.jpg 800w, $f-wide-1400.jpg 1400w\" sizes=\"100vw\" width=\"1400\" height=\"875\" alt=\"" . e($photo['alt']) . "\" fetchpriority=\"high\">\n"
+            . "      </picture>\n      <div class=\"wrap hero-inner\">\n        <div class=\"hero-text\">\n";
+    } else {
+        $out .= "    <section class=\"hero hero-sub\">\n      <div class=\"wrap hero-inner\">\n        <div class=\"hero-text\">\n";
+    }
+    $out .= ""
+        . "          <nav class=\"crumbs\" aria-label=\"Brotkrumen\"><a href=\"../\">Startseite</a><span aria-hidden=\"true\">/</span><a href=\"../#loesungen\">Lösungen</a></nav>\n"
+        . "          <h1 class=\"title-l\">" . solution_heading($sol, $i) . "</h1>\n";
+    foreach (preg_split('/\n\s*\n/', trim($sol['intro'])) as $para) {
+        if (trim($para) !== '') $out .= "          <p class=\"lead\">" . md($para) . "</p>\n";
+    }
+    $out .= "          <p class=\"buttons\"><a class=\"btn btn-primary\" href=\"#beispiele\">Beispiele ansehen</a>"
+        . "<a class=\"btn btn-secondary\" href=\"" . mailto($c) . "\" data-copy=\"$mail\">Kontaktieren</a></p>\n"
+        . "          <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n"
+        . "        </div>\n" . ($photo ? '' : "        <img class=\"hero-stars\" src=\"../assets/img/squiggle-stars.svg\" width=\"112\" height=\"30\" alt=\"\">\n") . "      </div>\n    </section>\n\n";
+
+    $out .= "    <section class=\"section examples-section\" id=\"beispiele\" aria-labelledby=\"beispiele-titel\">\n      <div class=\"wrap\">\n"
+        . "        <h2 id=\"beispiele-titel\" class=\"title-l\">" . md($sp['examples_heading'] ?? 'Beispiele') . "</h2>\n        <ul class=\"examples\">\n";
     foreach ($sol['examples'] as $ex) {
-        $out .= "        <li>\n          <h2>" . md($ex['title']) . "</h2>\n";
-        if (trim($ex['text']) !== '') $out .= "          <p><span class=\"marked\">" . md($ex['text']) . "</span></p>\n";
+        $out .= "          <li class=\"example\">\n            <h3 class=\"title-s\">" . md($ex['title']) . "</h3>\n";
+        if (trim($ex['text']) !== '') $out .= "            <p>" . md($ex['text']) . "</p>\n";
         $points = array_filter($ex['points'] ?? [], fn($x) => trim($x) !== '');
         if ($points) {
-            $out .= "          <ul class=\"points\">\n";
-            foreach ($points as $pt) $out .= "            <li>" . md($pt) . "</li>\n";
-            $out .= "          </ul>\n";
+            $out .= "            <ul class=\"points\">\n";
+            foreach ($points as $pt) $out .= "              <li>" . md($pt) . "</li>\n";
+            $out .= "            </ul>\n";
         }
-        $out .= "        </li>\n";
+        $out .= "          </li>\n";
     }
-    $out .= "      </ul>\n\n" . cta($c, $sp['cta_text'], $sp['cta_link']) . "    </main>\n\n";
-    $out .= "    <footer class=\"sender\">\n      <nav aria-label=\"" . e(plain($sp['more_heading'])) . "\">\n        <p>" . md($sp['more_heading']) . "</p>\n        <ul class=\"more\">\n";
+    $out .= "        </ul>\n      </div>\n    </section>\n\n";
+
+    $out .= "    <nav class=\"section other-solutions\" aria-labelledby=\"weitere-titel\">\n      <div class=\"wrap\">\n"
+        . "        <h2 id=\"weitere-titel\" class=\"title-s\">" . md($sp['more_heading']) . "</h2>\n        <ul class=\"chips\">\n";
     foreach ($c['solutions'] as $o) {
         if ($o['slug'] !== $sol['slug']) {
-            $out .= "          <li><a href=\"" . e($o['slug']) . ".html\">" . md($o['tile_title']) . "</a></li>\n";
+            $out .= "          <li><a href=\"" . e($o['slug']) . ".html\">" . md(audience($o)) . "</a></li>\n";
         }
     }
-    $out .= "        </ul>\n      </nav>\n      <p class=\"legal\"><a href=\"../\">Zur Startseite</a></p>\n    </footer>\n  </div>\n</body>\n</html>\n";
+    $out .= "        </ul>\n      </div>\n    </nav>\n\n";
+
+    $out .= str_replace('%BASE%', '../', cta_band($c, 'Ihr Ablauf ist nicht dabei?', $sp['cta_text'], $sp['cta_link']));
+    $out .= "  </main>\n\n" . site_footer($c, '../', '../') . "</body>\n</html>\n";
     return $out;
 }
 
@@ -356,40 +481,43 @@ function render_imprint(array $c): string
     $ld = webpage_ld($c, 'impressum.html', $i['seo']['title'], $i['seo']['description'], $i['modified']);
     $out = head($c, [
         'base' => '', 'path' => 'impressum.html', 'title' => $i['seo']['title'], 'title_html' => e($i['seo']['title']),
-        'description' => $i['seo']['description'], 'description_html' => e($i['seo']['description']),
-        'robots' => 'index, follow', 'extra' => '', 'styles' => '', 'jsonld' => json_ld($ld),
+        'description' => $i['seo']['description'], 'description_html' => e($i['seo']['description']), 'jsonld' => json_ld($ld),
     ]);
-    $out .= "<body>\n  <div class=\"page\">\n" . logo('./', true) . "\n";
-    $out .= "    <main class=\"letter doc\">\n      <h1>" . md($i['h1']) . "</h1>\n\n      <h2>Impressum</h2>\n";
-    $out .= "      <p>" . e($f['name']) . "<br>" . e($f['owner_role']) . ": " . e($f['owner']) . "<br>" . e($f['street']) . "<br>"
+    $out .= "<body>\n" . site_header($c, '', './') . "  <main id=\"inhalt\">\n";
+    $out .= "    <section class=\"hero hero-sub\">\n      <div class=\"wrap\">\n        <div class=\"hero-text\">\n"
+        . "          <h1 class=\"title-l\">" . md($i['h1']) . "</h1>\n        </div>\n      </div>\n    </section>\n\n";
+    $out .= "    <section class=\"section doc\">\n      <div class=\"wrap doc-inner\">\n        <h2 class=\"title-s\">Impressum</h2>\n";
+    $out .= "        <p>" . e($f['name']) . "<br>" . e($f['owner_role']) . ": " . e($f['owner']) . "<br>" . e($f['street']) . "<br>"
         . e($f['postal_code'] . ' ' . $f['city']) . "<br>" . e($f['country_name']) . "</p>\n";
-    $out .= "      <p>Telefon <a class=\"link\" href=\"tel:" . phone_href($f['phone']) . "\">" . phone_html($f['phone']) . "</a><br>E-Mail <a class=\"link\" href=\"mailto:$mail\" data-copy=\"$mail\">$mail</a></p>\n";
-    $out .= "      <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n";
+    $out .= "        <p>Telefon <a class=\"link\" href=\"tel:" . phone_href($f['phone']) . "\">" . phone_html($f['phone']) . "</a><br>E-Mail <a class=\"link\" href=\"mailto:$mail\" data-copy=\"$mail\">$mail</a></p>\n";
+    $out .= "        <p class=\"note\" role=\"status\" aria-live=\"polite\"></p>\n";
     foreach ($i['sections'] as $sec) {
-        $out .= "\n      <h2>" . md($sec['heading']) . "</h2>\n";
+        $out .= "\n        <h2 class=\"title-s\">" . md($sec['heading']) . "</h2>\n";
         foreach (preg_split('/\n\s*\n/', trim($sec['text'])) as $para) {
-            $out .= "      <p>" . str_replace('[E-Mail]', $maillink, md($para)) . "</p>\n";
+            $out .= "        <p>" . str_replace('[E-Mail]', $maillink, md($para)) . "</p>\n";
         }
     }
-    $out .= "\n      <p class=\"small\">" . md($i['stand']) . "</p>\n    </main>\n\n";
-    $out .= "    <footer class=\"sender\">\n      <p class=\"legal\"><a href=\"./\">Zur Startseite</a></p>\n    </footer>\n  </div>\n</body>\n</html>\n";
+    $out .= "\n        <p class=\"stand\">" . md($i['stand']) . "</p>\n      </div>\n    </section>\n  </main>\n\n";
+    $out .= site_footer($c, '', './') . "</body>\n</html>\n";
     return $out;
 }
 
 function render_404(array $c): string
 {
     $n = $c['notfound'];
-    $v = (int) $c['settings']['asset_version'];
-    return "<!DOCTYPE html>\n<html lang=\"de-CH\">\n<head>\n  <meta charset=\"utf-8\">\n"
-        . "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
-        . "  <title>" . e($n['title']) . "</title>\n  <meta name=\"robots\" content=\"noindex\">\n  <meta name=\"theme-color\" content=\"#ffffff\">\n"
-        . "  <!-- Root-absolute paths: this page is served for any missing URL on luminelli.ch -->\n"
-        . "  <link rel=\"stylesheet\" href=\"/assets/css/site.css?v=$v\">\n  <script src=\"/assets/js/site.js?v=$v\" defer></script>\n"
-        . "  <link rel=\"icon\" href=\"/assets/img/favicon.svg\" type=\"image/svg+xml\">\n"
-        . "  <link rel=\"icon\" href=\"/assets/img/favicon-32.png\" sizes=\"32x32\" type=\"image/png\">\n</head>\n"
-        . "<body>\n  <div class=\"page\">\n" . logo('/', true) . "\n"
-        . "    <main class=\"letter doc\">\n      <h1>" . md($n['h1']) . "</h1>\n      <p>" . md($n['text']) . "</p>\n"
-        . "      <p><a class=\"link\" href=\"/\">" . md($n['link']) . "</a></p>\n    </main>\n  </div>\n</body>\n</html>\n";
+    // Root-absolute paths: this page is served for any missing URL on luminelli.ch
+    $out = head($c, [
+        'base' => '/', 'path' => '', 'title' => $n['title'], 'title_html' => e($n['title']), 'robots' => 'noindex',
+    ]);
+    $out .= "<body>\n" . site_header($c, '/', '/') . "  <main id=\"inhalt\">\n"
+        . "    <section class=\"hero hero-sub hero-404\">\n      <div class=\"wrap\">\n        <div class=\"hero-text\">\n"
+        . "          <p class=\"eyebrow\">Fehler 404</p>\n"
+        . "          <h1 class=\"title-l\">" . md($n['h1']) . "</h1>\n"
+        . "          <p class=\"lead\">" . md($n['text']) . "</p>\n"
+        . "          <p class=\"buttons\"><a class=\"btn btn-primary\" href=\"/\">" . md($n['link']) . "</a></p>\n"
+        . "        </div>\n      </div>\n    </section>\n  </main>\n\n"
+        . site_footer($c, '/', '/') . "</body>\n</html>\n";
+    return $out;
 }
 
 function render_sitemap(array $c): string
