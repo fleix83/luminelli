@@ -429,5 +429,6 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   .hero-photo .hero-inner { margin-top: 0; }
   .hero-photo .hero-text { max-width: min(40rem, calc(54vw - 2 * var(--gutter) - var(--s-4))); }
   .hero-photo .eyebrow { margin-bottom: var(--s-2); }
+  .hero-home .eyebrow { background: var(--white); }   /* desktop: white label; yellow stays on mobile, where it sits on the photo */
   .hero-photo .crumbs { padding: 0; background: none; }
 }
