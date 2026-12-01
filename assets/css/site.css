@@ -145,7 +145,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   background: url("../img/wave-top.svg") no-repeat center top / 100% 100%;
   pointer-events: none;
 }
-.top-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); padding-top: var(--s-3); padding-bottom: var(--s-1); }
+.top-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-3); padding-top: calc(var(--s-3) + 20px); padding-bottom: var(--s-1); }
 .brand { display: block; margin-top: -6px; }
 .brand img { width: 94px; }
 .top-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: -8px; }
