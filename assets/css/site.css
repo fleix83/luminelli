@@ -202,7 +202,7 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .promise-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-2); padding: 0 12px; }
 .promise-list li { display: flex; flex-direction: column; align-items: center; gap: var(--s-1); text-align: center; }
 .promise-list img { width: 64px; height: auto; }
-.promise-list span { font-family: var(--font-title); font-weight: 500; font-size: 15px; line-height: 1.2; color: var(--ink); }
+.promise-list span { font-family: var(--font-title); font-weight: 500; font-size: 13px; line-height: 1.2; color: var(--ink); }
 
 /* ---------- Sections ---------- */
 
