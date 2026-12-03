@@ -357,7 +357,7 @@ function render_home(array $c): string
     // Hero
     $img = $h['hero_image'];
     $out .= "    <section class=\"hero hero-home hero-photo\">\n"
-        . "      <img class=\"hero-media\" src=\"assets/img/" . e($img['file']) . "-1400.jpg\" srcset=\"assets/img/" . e($img['file']) . "-800.jpg 800w, assets/img/" . e($img['file']) . "-1400.jpg 1400w\" sizes=\"(min-width: 1000px) 46vw, 100vw\" width=\"1400\" height=\"1040\" alt=\"" . e($img['alt']) . "\" fetchpriority=\"high\">\n"
+        . "      <img class=\"hero-media\" src=\"assets/img/" . e($img['file']) . "-1400.jpg\" srcset=\"assets/img/" . e($img['file']) . "-800.jpg 800w, assets/img/" . e($img['file']) . "-1400.jpg 1388w\" sizes=\"(min-width: 1000px) 46vw, 100vw\" width=\"1388\" height=\"1001\" alt=\"" . e($img['alt']) . "\" fetchpriority=\"high\">\n"
         . "      <div class=\"wrap hero-inner\">\n        <div class=\"hero-text\">\n"
         . "          <p class=\"eyebrow\">" . md($h['eyebrow']) . "</p>\n"
         . "          <h1 class=\"title-hero\">" . md($h['h1']) . "</h1>\n";
