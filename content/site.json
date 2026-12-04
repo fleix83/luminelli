@@ -60,7 +60,7 @@
         ],
         "advantage": {
             "heading": "Ihr Vorteil\nmit Agentic Coding",
-            "text": "Bisher wurde jede Zeile einer Software von Hand geschrieben. Ein intellektuelles Kunsthandwerk, das seinen Preis hatte, zeitlich und finanziell. Entsprechend musste man als kleine Organisation Kompromisse hinnehmen. Heute übernimmt der KI-Agent das Coden, und er arbeitet beinahe gratis und atemberaubend schnell. **Agentic Coding bedeutet deshalb für Sie ganz einfach: günstigere Software, schneller und auf Mass.**"
+            "text": "Bisher wurde jede Zeile einer Software von Hand geschrieben. Ein intellektuelles Kunsthandwerk, das seinen Preis hatte, zeitlich und finanziell. Entsprechend musste man als kleine Organisation Kompromisse hinnehmen. Heute übernimmt der KI-Agent das Coden, in einem Bruchteil der Zeit und der Kosten. **Agentic Coding bedeutet deshalb für Sie: Software auf Mass wird auch für kleine Organisationen erschwinglich.**"
         },
         "values": [
             {
@@ -68,12 +68,12 @@
                 "text": "Tools ganz auf Sie zugeschnitten"
             },
             {
-                "title": "Günstig",
-                "text": "Das Budget wird zweitrangig"
+                "title": "Fair",
+                "text": "Klare Offerte zum Festpreis"
             },
             {
-                "title": "Schnell",
-                "text": "Innerhalb von Tagen und Wochen"
+                "title": "Sorgfältig",
+                "text": "Qualität bekommt ihre Zeit"
             }
         ],
         "method": {
@@ -743,6 +743,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 27
+        "asset_version": 29
     }
 }

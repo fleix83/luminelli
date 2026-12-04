@@ -229,9 +229,10 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .values li:nth-child(1) { grid-area: a; }
 .values li:nth-child(2) { grid-area: b; margin-top: var(--s-1); }
 .values li:nth-child(3) { grid-area: c; }
-.values strong { font-family: var(--font-script); font-style: italic; font-weight: 400; font-size: 30px; line-height: 1.1; color: var(--blue); }
-.values span { margin-top: 4px; font-size: 14px; line-height: 1.35; color: var(--ink-soft); max-width: 11em; }
-.values img { width: 78px; margin-top: var(--s-1); opacity: .9; }
+.values strong { font-family: var(--font-script); font-style: italic; font-weight: 400; font-size: 34px; line-height: 1.15; color: var(--ink); }
+.values p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--ink); max-width: 11em; }
+.values span { background: var(--accent); padding: 0 .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.values strong span { padding: 0 .12em; }
 
 /* Solutions */
 .solution-list { display: grid; gap: var(--s-5); }
@@ -401,9 +402,8 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   .split-body { max-width: 40rem; }
 
   .solution-list { grid-template-columns: repeat(3, 1fr); gap: var(--s-5) var(--s-5); }
-  .values strong { font-size: 40px; }
-  .values span { font-size: 16px; }
-  .values img { width: 104px; }
+  .values strong { font-size: 44px; }
+  .values p { font-size: 17px; max-width: 10em; }
   .examples { grid-template-columns: repeat(3, 1fr); gap: var(--s-4) var(--s-3); }
   .example { padding: var(--s-4); }
 

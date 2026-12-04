@@ -384,7 +384,7 @@ function render_home(array $c): string
         . "        <div class=\"split-body\">\n          <p>" . md($a['text']) . "</p>\n        </div>\n      </div>\n"
         . "      <ul class=\"wrap values\">\n";
     foreach ($h['values'] as $val) {
-        $out .= "        <li><strong>" . md($val['title']) . "</strong><span>" . md($val['text']) . "</span><img src=\"assets/img/squiggle-stars.svg\" width=\"112\" height=\"30\" alt=\"\"></li>\n";
+        $out .= "        <li><strong><span>" . md($val['title']) . "</span></strong><p><span>" . md($val['text']) . "</span></p></li>\n";
     }
     $out .= "      </ul>\n    </section>\n\n";
 
