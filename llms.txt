@@ -20,6 +20,7 @@ KMU, Institutionen, Vereine und Selbständige. Schwerpunkt ist die Region Basel 
 
 - [Lösungen für KMU und Gewerbe](https://luminelli.ch/loesungen/kmu.html): Bei KMU stehen Kosten, Effizienz und Zuverlässigkeit einer Lösung im Vordergrund. Sind diese Faktoren für Sie in der richtigen Balance?
   - Buchungssystem: Ihre Kundschaft bucht freie Termine selbst, rund um die Uhr. Bestätigung und Erinnerung gehen automatisch per E-Mail raus, eine Absage ist mit einem Klick erledigt.
+  - Online Plattform: Online Plattformen sind heute zu mächtigen und vielseitigen Tools geworden. Sei es als erweiterte Produktpräsentation mit Konfigurator oder Offertrechnern, oder als Werbeplattform mit integrierten Spielen und interaktivem Informationscontent. Auch massgeschneiderte Instrumente für die interne Kommunikation und Dokumentenverwaltung (Intranet) mit eigenem personalisiertem DSG-konformem Chatsystem sind heute für KMU umsetzbar. Fragen Sie mich an.
   - Preisrechner statt Rückruf: Interessierte stellen ihr Angebot online zusammen und sehen sofort einen Richtpreis. Bei Ihnen landet eine vollständige Anfrage statt eines verpassten Anrufs.
   - Rapport auf Smartphone: Stunden, Material und Fotos direkt vor Ort erfassen und vom Kunden unterschreiben lassen. Das Büro erhält ein fertiges PDF für die Rechnung.
   - Einsatzplan (ohne Excel): Wer arbeitet wann? Schichten planen, untereinander tauschen und bestätigen, auf jedem Gerät. Keine Versionen mehr, die herumgeschickt werden.

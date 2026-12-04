@@ -44,7 +44,7 @@
             "file": "tinguely-maschine",
             "alt": "Eine Maschinenskulptur von Jean Tinguely aus roten, blauen und gelben Rädern."
         },
-        "modified": "2026-12-01",
+        "modified": "2026-12-04",
         "eyebrow": "Aus Basel",
         "button_more": "Mehr erfahren",
         "button_contact": "Kontaktieren",
@@ -130,6 +130,15 @@
                     ]
                 },
                 {
+                    "title": "Online Plattform",
+                    "text": "Online Plattformen sind heute zu mächtigen und vielseitigen Tools geworden. Sei es als erweiterte Produktpräsentation mit Konfigurator oder Offertrechnern, oder als Werbeplattform mit integrierten Spielen und interaktivem Informationscontent. Auch massgeschneiderte Instrumente für die interne Kommunikation und Dokumentenverwaltung (Intranet) mit eigenem personalisiertem DSG-konformem Chatsystem sind heute für KMU umsetzbar. Fragen Sie mich an.",
+                    "points": [
+                        "Plattformunabhängige Webapps",
+                        "Benutzer-Systeme",
+                        "DSG-Konform"
+                    ]
+                },
+                {
                     "title": "Preisrechner statt Rückruf",
                     "text": "Interessierte stellen ihr Angebot online zusammen und sehen sofort einen Richtpreis. Bei Ihnen landet eine vollständige Anfrage statt eines verpassten Anrufs.",
                     "points": [
@@ -211,7 +220,7 @@
                     ]
                 }
             ],
-            "modified": "2026-12-01",
+            "modified": "2026-12-04",
             "hero_image": {
                 "file": "kmu",
                 "alt": "Schaufenster der Bäckerei Kult mit Brot, Gipfeli und Patisserie."
