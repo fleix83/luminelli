@@ -389,8 +389,18 @@ function render_home(array $c): string
     $out .= "      </ul>\n    </section>\n\n";
 
     // Solutions
-    $out .= "    <section class=\"section solutions\" id=\"loesungen\" aria-labelledby=\"loesungen-titel\">\n      <div class=\"wrap\">\n"
-        . "        <h2 id=\"loesungen-titel\" class=\"title-l\">" . md($h['solutions_heading']) . "</h2>\n        <ul class=\"solution-list\">\n";
+    $si = $h['solutions_image'] ?? null;
+    $out .= "    <section class=\"section solutions" . ($si ? ' solutions-photo' : '') . "\" id=\"loesungen\" aria-labelledby=\"loesungen-titel\">\n";
+    if ($si) {
+        $sf = 'assets/img/' . e($si['file']);
+        $out .= "      <div class=\"solutions-head\">\n"
+            . "        <picture class=\"band-picture\"><source media=\"(min-width: 1000px)\" srcset=\"$sf-tall.jpg\" width=\"734\" height=\"917\"><img class=\"band-media\" src=\"$sf-wide.jpg\" width=\"734\" height=\"458\" alt=\"" . e($si['alt']) . "\" loading=\"lazy\"></picture>\n"
+            . "        <h2 id=\"loesungen-titel\" class=\"title-l\">" . md($h['solutions_heading']) . "</h2>\n"
+            . "      </div>\n      <div class=\"wrap\">\n        <ul class=\"solution-list\">\n";
+    } else {
+        $out .= "      <div class=\"wrap\">\n"
+            . "        <h2 id=\"loesungen-titel\" class=\"title-l\">" . md($h['solutions_heading']) . "</h2>\n        <ul class=\"solution-list\">\n";
+    }
     foreach ($c['solutions'] as $i => $sol) {
         $href = 'loesungen/' . e($sol['slug']) . '.html';
         $out .= "          <li>\n            <h3 class=\"title-s\"><a href=\"$href\">" . solution_heading($sol, $i) . "</a></h3>\n"

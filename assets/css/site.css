@@ -235,6 +235,10 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .values strong span { padding: 0 .12em; }
 
 /* Solutions */
+.band-picture { display: contents; }
+.band-picture source { display: none; }
+.band-media { display: block; width: 100%; height: clamp(220px, 62vw, 400px); object-fit: cover; }
+.solutions-head .title-l { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: var(--s-4) auto var(--s-5); padding: 0 var(--gutter); }
 .solution-list { display: grid; gap: var(--s-5); }
 .solution-list .title-s a { text-decoration: none; }
 .solution-list .title-s a:hover .swoosh { color: var(--blue); }
@@ -402,6 +406,9 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
   .split-body { max-width: 40rem; }
 
   .solution-list { grid-template-columns: repeat(3, 1fr); gap: var(--s-5) var(--s-5); }
+  .solutions-head { display: grid; grid-template-columns: min(50vw, 734px) 1fr; align-items: end; margin-bottom: var(--s-5); }
+  .band-media { height: 560px; object-position: 50% 60%; }
+  .solutions-head .title-l { margin: 0; padding: 0 var(--gutter) 0 var(--s-5); }
   .values strong { font-size: 44px; }
   .values p { font-size: 17px; max-width: 10em; }
   .examples { grid-template-columns: repeat(3, 1fr); gap: var(--s-4) var(--s-3); }
