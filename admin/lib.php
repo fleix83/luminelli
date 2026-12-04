@@ -157,7 +157,7 @@ function site_header(array $c, string $b, string $home): string
     $f = $c['facts'];
     return "  <a class=\"skip\" href=\"#inhalt\">Zum Inhalt springen</a>\n"
         . "  <header class=\"top\">\n    <div class=\"wrap top-inner\">\n"
-        . "      <a class=\"brand\" href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-fredoka.svg\" width=\"93\" height=\"65\" alt=\"\"></a>\n"
+        . "      <a class=\"brand\" href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-fredoka-dot.svg\" width=\"103\" height=\"73\" alt=\"\"></a>\n"
         . "      <nav class=\"top-nav\" aria-label=\"Hauptnavigation\">\n"
         . "        <a href=\"{$home}#vorteil\">Ihr Vorteil</a>\n"
         . "        <a href=\"{$home}#loesungen\">Lösungen</a>\n"
@@ -206,7 +206,7 @@ function site_footer(array $c, string $b, string $home): string
     $year = date('Y');
     $out = "  <footer class=\"site-footer\">\n    <div class=\"wrap footer-grid\">\n"
         . "      <div class=\"footer-brand\">\n"
-        . "        <a href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-fredoka.svg\" width=\"93\" height=\"65\" alt=\"\"></a>\n"
+        . "        <a href=\"$home\" aria-label=\"" . e($f['name']) . ", zur Startseite\"><img src=\"{$b}assets/img/logo-fredoka-dot.svg\" width=\"103\" height=\"73\" alt=\"\"></a>\n"
         . "        <p>Software auf Mass aus Basel. Persönlich, günstig und schnell umgesetzt.</p>\n"
         . "      </div>\n"
         . "      <div class=\"footer-col\">\n        <h2 class=\"footer-title\">Kontakt</h2>\n"
@@ -266,7 +266,7 @@ function render_home(array $c): string
                 'name' => $f['name'],
                 'alternateName' => $f['alternate_name'],
                 'url' => "$site/",
-                'logo' => ['@type' => 'ImageObject', 'url' => "$site/assets/img/logo-fredoka.png", 'width' => 372, 'height' => 260],
+                'logo' => ['@type' => 'ImageObject', 'url' => "$site/assets/img/logo-fredoka-dot.png", 'width' => 412, 'height' => 292],
                 'image' => "$site/assets/img/og-image.jpg",
                 'description' => $f['description'],
                 'email' => $f['email'],
