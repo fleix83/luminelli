@@ -41,8 +41,8 @@
         "mail_subject": "Anfrage an Studio Luminelli",
         "solutions_heading": "Lösungen",
         "solutions_image": {
-            "file": "fasnachtsbrunnen",
-            "alt": "Der Fasnachtsbrunnen von Jean Tinguely in Basel, Wasser spritzt aus seinen Maschinen."
+            "file": "tinguely-maschine",
+            "alt": "Eine Maschinenskulptur von Jean Tinguely aus roten, blauen und gelben Rädern."
         },
         "modified": "2026-12-01",
         "eyebrow": "Aus Basel",
@@ -747,6 +747,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 30
+        "asset_version": 32
     }
 }
