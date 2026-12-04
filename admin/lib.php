@@ -388,6 +388,16 @@ function render_home(array $c): string
     }
     $out .= "      </ul>\n    </section>\n\n";
 
+    // Data in Switzerland
+    if (!empty($h['data_section'])) {
+        $d = $h['data_section'];
+        $out .= "    <section class=\"section swiss-data\" id=\"daten\" aria-labelledby=\"daten-titel\">\n"
+            . "      <div class=\"wrap\"><img class=\"alps\" src=\"assets/img/alpen.svg?v=" . (int) $c['settings']['asset_version'] . "\" width=\"390\" height=\"120\" alt=\"\" loading=\"lazy\"></div>\n"
+            . "      <div class=\"wrap split\">\n"
+            . "        <h2 id=\"daten-titel\" class=\"title-l\">" . md($d['heading']) . "</h2>\n"
+            . "        <div class=\"split-body\">\n          <p>" . md($d['text']) . "</p>\n        </div>\n      </div>\n    </section>\n\n";
+    }
+
     // Solutions
     $si = $h['solutions_image'] ?? null;
     $out .= "    <section class=\"section solutions" . ($si ? ' solutions-photo' : '') . "\" id=\"loesungen\" aria-labelledby=\"loesungen-titel\">\n";

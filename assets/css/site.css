@@ -236,6 +236,10 @@ a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-ra
 .values span { background: var(--accent); padding: 0 .2em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .values strong span { padding: 0 .12em; }
 
+/* Data in Switzerland: Alps profile across the full width */
+.swiss-data { padding-top: var(--s-5); }
+.alps { display: block; width: 100%; height: clamp(110px, 20vw, 300px); object-fit: fill; margin-bottom: var(--s-5); }
+
 /* Solutions */
 .band-media { display: block; width: 100%; height: auto; }
 .solutions-head .title-l { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: var(--s-4) auto var(--s-5); padding: 0 var(--gutter); }

@@ -66,6 +66,10 @@
             "heading": "Ihr Vorteil\nmit Agentic Coding",
             "text": "Bisher wurde jede Zeile einer Software von Hand geschrieben. Ein intellektuelles Kunsthandwerk, das seinen Preis hatte, zeitlich und finanziell. Entsprechend musste man als kleine Organisation Kompromisse hinnehmen. Heute übernimmt der KI-Agent das Coden, in einem Bruchteil der Zeit und der Kosten. **Agentic Coding bedeutet deshalb für Sie: Software auf Mass wird auch für kleine Organisationen erschwinglich.**"
         },
+        "data_section": {
+            "heading": "Ihre Daten in der Schweiz",
+            "text": "Werden Ihre Daten wirklich alle ausschliesslich in der Schweiz gespeichert? Hand aufs Herz: manchmal wissen wir es nicht genau, erst recht nicht, wenn KI im Spiel ist. Meine Lösungen werden immer auf Schweizer Servern bereitgestellt. Wenn KI per API Teil der Lösung ist, werden wenn immer möglich Open-Weight Modelle verwendet, die auf Schweizer Cloud Infrastruktur laufen, es sei denn, Sie wünschen explizit eine andere Lösung. **Ohne Ihr Wissen werden keine Daten an ausländische Plattformen übermittelt.**"
+        },
         "values": [
             {
                 "title": "Persönlich",
@@ -756,6 +760,6 @@
         "contact_note": "Anfragen sind unverbindlich, am einfachsten per E-Mail."
     },
     "settings": {
-        "asset_version": 33
+        "asset_version": 39
     }
 }
